@@ -517,9 +517,14 @@ class DbRepository {
       await this.pool.query('SELECT 1');
       return true;
     }
-    const { error } = await supabase.from('users').select('id').limit(1);
-    if (error) throw error;
-    return true;
+    try {
+      const { error } = await supabase.from('users').select('id').limit(1);
+      if (error) throw error;
+      return true;
+    } catch (_) {
+      await this.pool.query('SELECT 1');
+      return true;
+    }
   }
 }
 

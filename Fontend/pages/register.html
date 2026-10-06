@@ -71,47 +71,24 @@
 <body>
 
 <div class="auth-shell">
+  <!-- Left Side: Typographic Visual -->
   <section class="auth-visual">
     <a href="../index.html" class="brand"><span class="brand-mark">RF</span>ResumeForge</a>
-
-    <div class="auth-quote">
-      <div class="auth-free-badge">
-        <i class="fa-solid fa-star"></i> Free forever plan — no credit card
-      </div>
-
-      <div class="auth-steps">
-        <div class="auth-step">
-          <div class="step-icon"><i class="fa-solid fa-user-pen"></i></div>
-          <div class="step-text">
-            <strong>Enter your real experience</strong>
-            <span>We never pre-fill or fabricate anything</span>
-          </div>
-        </div>
-        <div class="auth-step">
-          <div class="step-icon"><i class="fa-solid fa-gauge-high"></i></div>
-          <div class="step-text">
-            <strong>Get your ATS score instantly</strong>
-            <span>Paste a job post, see what's missing</span>
-          </div>
-        </div>
-        <div class="auth-step">
-          <div class="step-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
-          <div class="step-text">
-            <strong>Polish with AI, export &amp; apply</strong>
-            <span>PDF &amp; DOCX, ready in minutes</span>
-          </div>
-        </div>
-      </div>
-
-      <p class="big">"It never made things up. Just made my real experience sound like I knew how to talk about it."</p>
-      <div class="person">
-        <span class="avatar">MT</span>
-        <div><strong>Maria Torres</strong><span>UX Designer</span></div>
-      </div>
+    
+    <div class="auth-visual-content">
+      <h2>Forge Your Future.</h2>
+      <p>Join thousands of professionals building ATS-optimized, meticulously designed resumes that win interviews.</p>
     </div>
-    <div style="font-size:var(--fs-2xs); color:var(--ink-400)">© 2026 ResumeForge</div>
+
+    <!-- Minimal line art animated background -->
+    <div class="auth-visual-bg"></div>
+    
+    <div class="auth-visual-footer">
+      © 2026 ResumeForge
+    </div>
   </section>
 
+  <!-- Right Side: Form -->
   <section class="auth-form-wrap">
     <div class="auth-form-inner">
       <a href="../index.html" class="brand" style="justify-content: center; margin-bottom: var(--sp-5);"><span class="brand-mark">RF</span>ResumeForge</a>
@@ -139,7 +116,7 @@
           <label for="password">Password</label>
           <div style="position:relative">
             <input type="password" id="password" name="password" placeholder="At least 8 characters" required minlength="8" autocomplete="new-password" style="padding-right:46px">
-            <button type="button" id="togglePw" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--ink-400);cursor:pointer;padding:0;font-size:14px;" aria-label="Toggle password visibility">
+            <button type="button" id="togglePw" class="pw-toggle" aria-label="Toggle password visibility">
               <i class="fa-solid fa-eye" id="eyeIcon"></i>
             </button>
           </div>
@@ -208,7 +185,7 @@ document.getElementById('togglePw').addEventListener('click', () => {
 const pwInput   = document.getElementById('password');
 const bars      = [document.getElementById('bar1'), document.getElementById('bar2'), document.getElementById('bar3'), document.getElementById('bar4')];
 const hint      = document.getElementById('strengthHint');
-const colors    = ['#F5A623','#F5A623','#6C5CFF','#1FB574'];
+const colors    = ['var(--ink-500)','var(--ink-700)','var(--ink-800)','var(--ink-950)'];
 const labels    = ['Weak','Fair','Good','Strong'];
 
 pwInput.addEventListener('input', () => {

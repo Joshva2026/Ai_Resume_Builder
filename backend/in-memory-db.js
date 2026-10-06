@@ -460,8 +460,13 @@ class InMemoryDatabase {
       return this.tables.templates.filter(t => t.is_active);
     }
 
-    // ATS Reports history
+    // ATS Reports history vs Single ATS Report
     if (upper.includes('FROM ATS_REPORTS') && upper.includes('JOIN RESUMES')) {
+      if (upper.includes('AR.ID = ?') || upper.includes('AR.ID=')) {
+        const id = Number(params[0]);
+        const report = this.tables.ats_reports.find(r => r.id === id || r.resume_id === id);
+        return report ? [report] : [];
+      }
       const userId = Number(params[0]);
       const userResumes = new Set(this.tables.resumes.filter(r => r.user_id === userId).map(r => r.id));
       const reports = this.tables.ats_reports
@@ -470,8 +475,8 @@ class InMemoryDatabase {
       return reports;
     }
 
-    // Single ATS Report
-    if (upper.includes('FROM ATS_REPORTS WHERE ID = ?') || upper.includes('FROM ATS_REPORTS WHERE RESUME_ID = ?')) {
+    // Single ATS Report fallback
+    if (upper.includes('FROM ATS_REPORTS')) {
       const id = Number(params[0]);
       const report = this.tables.ats_reports.find(r => r.id === id || r.resume_id === id);
       return report ? [report] : [];

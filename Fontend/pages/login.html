@@ -52,45 +52,24 @@
 <body>
 
 <div class="auth-shell">
+  <!-- Left Side: Typographic Visual -->
   <section class="auth-visual">
-    <!-- Low-distraction flowing tech/AI background video -->
-    <video autoplay loop muted playsinline class="auth-video-bg">
-      <source src="https://assets.mixkit.co/videos/preview/mixkit-abstract-laser-lights-background-32219-large.mp4" type="video/mp4">
-    </video>
-    <div class="auth-video-overlay" style="position:absolute; inset:0; background:linear-gradient(135deg, rgba(15,23,42,0.85) 0%, rgba(30,41,59,0.95) 100%); z-index:1; pointer-events:none;"></div>
-
-    <a href="../index.html" class="brand" style="z-index:2;"><span class="brand-mark">RF</span>ResumeForge</a>
-
-    <div class="auth-workflow-container" style="display:flex; flex-direction:column; align-items:center; gap:var(--sp-6); margin:auto 0; z-index:2;">
-      <div class="workflow-doc-card" style="position:relative; width:220px; height:280px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); border-radius:var(--radius-lg); padding:var(--sp-5); box-shadow:var(--shadow-xl), 0 0 30px rgba(124,58,237,0.15); overflow:hidden; backdrop-filter:blur(8px); animation:floatY 6s ease-in-out infinite;">
-        <div class="workflow-doc-header" style="margin-bottom:20px;">
-          <div class="workflow-doc-line title" style="width:60%; height:10px; background:var(--primary); border-radius:4px; margin-bottom:8px;"></div>
-          <div class="workflow-doc-line subtitle" style="width:40%; height:5px; background:rgba(255,255,255,0.2); border-radius:4px;"></div>
-        </div>
-        <div class="workflow-doc-body" style="display:flex; flex-direction:column; gap:8px;">
-          <div class="workflow-doc-line" style="height:6px; background:rgba(255,255,255,0.15); border-radius:3px;"></div>
-          <div class="workflow-doc-line" style="height:6px; background:rgba(255,255,255,0.15); border-radius:3px;"></div>
-          <div class="workflow-doc-line" style="height:6px; background:rgba(255,255,255,0.15); border-radius:3px; width:70%;"></div>
-        </div>
-        <!-- Scan line animation -->
-        <div class="workflow-scan-line" style="position:absolute; left:0; right:0; height:3px; background:linear-gradient(to right, transparent, var(--accent), transparent); box-shadow:0 0 8px var(--accent); animation:scanUpDown 3s ease-in-out infinite;"></div>
-      </div>
-
-      <div class="workflow-steps" style="display:flex; flex-direction:column; gap:12px; width:100%; max-width:240px;">
-        <div class="workflow-step active" style="display:flex; align-items:center; gap:10px; font-size:var(--fs-2xs); color:var(--ink-950); opacity:1;">
-          <span class="step-dot" style="width:8px; height:8px; border-radius:50%; background:var(--accent); box-shadow:0 0 8px var(--accent);"></span> Draft Created
-        </div>
-        <div class="workflow-step active" style="display:flex; align-items:center; gap:10px; font-size:var(--fs-2xs); color:var(--ink-950); opacity:1;">
-          <span class="step-dot" style="width:8px; height:8px; border-radius:50%; background:var(--accent); box-shadow:0 0 8px var(--accent);"></span> ATS Scanned (Score: 88)
-        </div>
-        <div class="workflow-step active" style="display:flex; align-items:center; gap:10px; font-size:var(--fs-2xs); color:var(--ink-950); opacity:1;">
-          <span class="step-dot glowing" style="width:8px; height:8px; border-radius:50%; background:var(--primary); box-shadow:0 0 12px var(--primary); animation:pulseGlow 1.5s ease-in-out infinite;"></span> Applying AI suggestions...
-        </div>
-      </div>
+    <a href="../index.html" class="brand"><span class="brand-mark">RF</span>ResumeForge</a>
+    
+    <div class="auth-visual-content">
+      <h2>Define Your Narrative.</h2>
+      <p>Precision resume building for the modern professional. Create, optimize, and export with absolute clarity.</p>
     </div>
-    <div style="font-size:var(--fs-2xs); color:var(--ink-400); z-index:2;">© 2026 ResumeForge</div>
+
+    <!-- Minimal line art animated background -->
+    <div class="auth-visual-bg"></div>
+    
+    <div class="auth-visual-footer">
+      © 2026 ResumeForge
+    </div>
   </section>
 
+  <!-- Right Side: Form -->
   <section class="auth-form-wrap">
     <div class="auth-form-inner">
       <a href="../index.html" class="brand" style="justify-content: center; margin-bottom: var(--sp-5);"><span class="brand-mark">RF</span>ResumeForge</a>
@@ -108,7 +87,7 @@
           <label for="password">Password</label>
           <div style="position:relative">
             <input type="password" id="password" name="password" placeholder="••••••••" required autocomplete="current-password" style="padding-right:46px">
-            <button type="button" id="togglePw" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--ink-400);cursor:pointer;padding:0;font-size:14px;" aria-label="Toggle password visibility">
+            <button type="button" id="togglePw" class="pw-toggle" aria-label="Toggle password visibility">
               <i class="fa-solid fa-eye" id="eyeIcon"></i>
             </button>
           </div>

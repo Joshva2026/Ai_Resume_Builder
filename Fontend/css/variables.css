@@ -1,100 +1,82 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap');
 
 /* ==========================================================================
-   RESUMEFORGE - DESIGN TOKENS (CINEMATIC AI WORKSPACE SYSTEM)
+   RESUMEFORGE - DESIGN TOKENS (STRICT B&W SYSTEM)
    ========================================================================== */
 
 :root {
-  /* ---- Colors: Cinematic Dark & Warm Editorial Palette ---- */
-  --primary: #38BDF8; /* Neon Cyan */
-  --primary-dark: #0284C7;
-  --accent: #818CF8; /* Soft Indigo */
-  --accent-glow: rgba(56, 189, 248, 0.2);
-  --bg-ocean: #09090B; /* Deep Obsidian */
-  --bg-ocean-fallback: #09090B;
+  /* ---- Colors: Pure B&W Palette ---- */
+  --primary: #000000;
+  --primary-dark: #000000;
+  --accent: #000000;
+  --accent-glow: rgba(0, 0, 0, 0.05);
+  
+  --bg-ocean: #FFFFFF;
+  --bg-ocean-fallback: #FFFFFF;
+  --bg-editorial: #FFFFFF;
+  --bg-editorial-subtle: #FAFAFA;
+  
+  --ink-editorial: #000000;
+  --muted-editorial: rgba(0, 0, 0, 0.6);
+  --line-editorial: rgba(0, 0, 0, 0.1);
 
-  /* Editorial Warm Luxury Palette & Normalized Global World Tokens */
-  --bg-editorial: #F3F1EC;
-  --bg-editorial-subtle: #ECEAE4;
-  --ink-editorial: #111111;
-  --muted-editorial: #6B6B67;
-  --line-editorial: #D6D3CC;
-
-  /* Global Unified Landing Tokens */
-  --bg-ocean: #F3F1EC; /* Continuous Warm Ivory World */
-  --bg-ocean-fallback: #F3F1EC;
-
-  --ink-950: #111111; /* Deep Charcoal Text */
-  --ink-900: #171717;
-  --ink-800: #262626;
-  --ink-700: #404040;
-  --ink-600: #6B6B67; /* Muted Graphite Text */
-  --ink-400: #888884;
-  --ink-200: #C5C2BB;
-  --ink-100: #D6D3CC; /* Subtle Warm Borders */
-  --ink-50:  #ECEAE4;
+  --ink-950: #000000;
+  --ink-900: #000000;
+  --ink-800: rgba(0, 0, 0, 0.9);
+  --ink-700: rgba(0, 0, 0, 0.8);
+  --ink-600: rgba(0, 0, 0, 0.6);
+  --ink-400: rgba(0, 0, 0, 0.4);
+  --ink-200: rgba(0, 0, 0, 0.2);
+  --ink-100: rgba(0, 0, 0, 0.1);
+  --ink-50:  rgba(0, 0, 0, 0.05);
   --ink-0:   #FFFFFF;
 
-  --paper-0: #FFFFFF;  /* Primary Card Surface (Pure White) */
-  --paper-50: #ECEAE4; /* Secondary Surface */
-  --paper-100: #E5E3DC; /* Highlight Surface */
-  --paper-200: #D6D3CC;
+  --paper-0: #FFFFFF;
+  --paper-50: #FFFFFF;
+  --paper-100: #FAFAFA;
+  --paper-200: #F5F5F5;
 
-  --primary: #0284C7; /* Restrained Engineering Accent */
-  --primary-dark: #0369A1;
-  --accent: #0284C7; 
-  --accent-glow: rgba(2, 132, 199, 0.12);
+  --signal-600: #000000;
+  --signal-500: #000000;
+  --signal-400: rgba(0, 0, 0, 0.8);
+  --signal-100: rgba(0, 0, 0, 0.05);
 
-  --signal-600: #0284C7;
-  --signal-500: #0EA5E9;
-  --signal-400: #38BDF8;
-  --signal-100: rgba(2, 132, 199, 0.08);
+  --score-low: #000000;
+  --score-mid: #000000;
+  --score-high: #000000;
+  --score-high-bg: rgba(0, 0, 0, 0.05);
+  --score-low-bg: rgba(0, 0, 0, 0.05);
+  --score-mid-bg: rgba(0, 0, 0, 0.05);
 
-  --score-low: #DC2626;      /* Error/Low */
-  --score-mid: #D97706;      /* Warning/Mid */
-  --score-high: #166534;     /* Success/High */
-  --score-high-bg: rgba(22, 101, 52, 0.08);
-  --score-low-bg: rgba(220, 38, 38, 0.08);
-  --score-mid-bg: rgba(217, 119, 6, 0.08);
+  --line: rgba(0, 0, 0, 0.1);
+  --line-strong: rgba(0, 0, 0, 0.2);
 
-  --line: #D6D3CC;
-  --line-strong: #C5C2BB;
+  /* ---- Flat Depth Tokens (No Glassmorphism) ---- */
+  --glass-bg: #FFFFFF;
+  --glass-bg-hover: #FAFAFA;
+  --glass-border: rgba(0, 0, 0, 0.1);
+  --glass-border-focus: #000000;
+  --glass-blur: none;
+  --glass-shadow: none;
+  --glass-highlight: none;
 
-  /* ---- Glass/SaaS Depth Tokens ---- */
-  --glass-bg: rgba(243, 241, 236, 0.85);
-  --glass-bg-hover: rgba(243, 241, 236, 0.95);
-  --glass-border: rgba(214, 211, 204, 0.6);
-  --glass-border-focus: rgba(2, 132, 199, 0.4);
-  --glass-blur: blur(16px);
-  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.05);
-  --glass-highlight: inset 0 1px 1px 0 rgba(255, 255, 255, 0.5);
+  /* ---- Typography (Inter System) ---- */
+  --font-display: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
 
-  /* ---- Glass/SaaS Depth Tokens ---- */
-  --glass-bg: rgba(17, 24, 39, 0.65);
-  --glass-bg-hover: rgba(17, 24, 39, 0.85);
-  --glass-border: rgba(255, 255, 255, 0.1);
-  --glass-border-focus: rgba(56, 189, 248, 0.5);
-  --glass-blur: blur(16px);
-  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-  --glass-highlight: inset 0 1px 1px 0 rgba(255, 255, 255, 0.15);
-
-  /* ---- Typography (Cabinet-Style Satoshi System) ---- */
-  --font-display: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
-  --font-body: 'DM Sans', 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
-
-  --fs-3xs: 0.6875rem; /* 11px */
-  --fs-2xs: 0.75rem;   /* 12px */
-  --fs-xs: 0.8125rem;  /* 13px */
-  --fs-sm: 0.875rem;   /* 14px */
-  --fs-base: 0.9375rem; /* 15px */
-  --fs-md: 1.0625rem;   /* 17px */
-  --fs-lg: 1.25rem;    /* 20px */
-  --fs-xl: 1.5rem;     /* 24px */
-  --fs-2xl: 1.875rem;  /* 30px */
-  --fs-3xl: 2.25rem;   /* 36px */
-  --fs-4xl: 2.75rem;   /* 44px */
-  --fs-5xl: 3.5rem;    /* 56px */
+  --fs-3xs: 0.6875rem;
+  --fs-2xs: 0.75rem;
+  --fs-xs: 0.8125rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-md: 1.125rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: 1.5rem;
+  --fs-2xl: 2rem;
+  --fs-3xl: 2.5rem;
+  --fs-4xl: 3rem;
+  --fs-5xl: 4rem;
 
   /* ---- Space Scale ---- */
   --sp-1: 4px;
@@ -108,73 +90,73 @@
   --sp-9: 96px;
   --sp-10: 128px;
 
-  /* ---- Border Radius ---- */
-  --radius-xs: 4px;
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
-  --radius-pill: 9999px;
+  /* ---- Border Radius (Strict 0px) ---- */
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-pill: 0px;
 
-  /* ---- Shadows & Glows ---- */
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.2);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
-  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
-  --shadow-glow: 0 0 20px rgba(56, 189, 248, 0.25);
-  --shadow-glow-accent: 0 0 20px rgba(129, 140, 248, 0.25);
-  --shadow-glow-green: 0 0 16px rgba(52, 211, 153, 0.2);
-  --shadow-glow-red: 0 0 16px rgba(248, 113, 113, 0.2);
+  /* ---- Shadows & Glows (Minimal) ---- */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 12px 24px rgba(0, 0, 0, 0.12);
+  --shadow-xl: 0 24px 48px rgba(0, 0, 0, 0.16);
+  --shadow-glow: none;
+  --shadow-glow-accent: none;
+  --shadow-glow-green: none;
+  --shadow-glow-red: none;
 
-  /* ---- Motion & Animation Variables ---- */
-  --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-base: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-slow: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-bounce: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-
-  /* Legacy aliases to prevent breakage */
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --dur-fast: 120ms;
-  --dur-base: 200ms;
-  --dur-slow: 400ms;
+  /* ---- Motion & Animation Variables (Smooth, Realistic) ---- */
+  --transition-fast: 0.2s cubic-bezier(0.2, 0, 0, 1);
+  --transition-base: 0.4s cubic-bezier(0.2, 0, 0, 1);
+  --transition-slow: 0.6s cubic-bezier(0.2, 0, 0, 1);
+  --transition-bounce: 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-in-out: cubic-bezier(0.8, 0, 0.2, 1);
+  --dur-fast: 200ms;
+  --dur-base: 400ms;
+  --dur-slow: 600ms;
 
   --container-max: 1200px;
 }
 
 /* ==========================================================================
-   DARK THEME OVERRIDES (Premium Blue + Deep Neutral)
+   DARK THEME OVERRIDES (Neutral Black)
    ========================================================================== */
 .dark-theme {
-  --primary: #3B82F6;
-  --primary-dark: #60A5FA;
-  --accent: #60A5FA;
-  --accent-glow: rgba(59, 130, 246, 0.15);
-  --bg-ocean: #0B1120;
-  --bg-ocean-fallback: #0B1120;
+  --primary: #FFFFFF;
+  --primary-dark: #FFFFFF;
+  --accent: #FFFFFF;
+  --accent-glow: rgba(255, 255, 255, 0.1);
+  
+  --bg-ocean: #000000;
+  --bg-ocean-fallback: #000000;
+  
+  --ink-950: #FFFFFF;
+  --ink-900: #FFFFFF;
+  --ink-800: rgba(255, 255, 255, 0.9);
+  --ink-700: rgba(255, 255, 255, 0.8);
+  --ink-600: rgba(255, 255, 255, 0.6);
+  --ink-400: rgba(255, 255, 255, 0.4);
+  --ink-200: rgba(255, 255, 255, 0.2);
+  --ink-100: rgba(255, 255, 255, 0.1);
+  --ink-50:  rgba(255, 255, 255, 0.05);
+  --ink-0:   #000000;
 
-  --ink-950: #F8FAFC; /* Main Text */
-  --ink-900: #F1F5F9;
-  --ink-800: #E2E8F0;
-  --ink-700: #CBD5E1;
-  --ink-600: #94A3B8; /* Secondary Text */
-  --ink-400: #64748B; /* Muted Text */
-  --ink-200: #334155;
-  --ink-100: #1E293B; /* Borders */
-  --ink-50: #0F172A;
-  --ink-0: #FFFFFF; /* Pure white text/icons for primary buttons */
+  --paper-0: #000000;
+  --paper-50: #0A0A0A;
+  --paper-100: #141414;
+  --paper-200: #1F1F1F;
 
-  --paper-0: #111827;  /* Primary Card Surface */
-  --paper-50: #1F2937; /* Secondary Surface */
-  --paper-100: #374151; /* Highlight Surface */
-  --paper-200: #4B5563;
+  --glass-bg: #000000;
+  --glass-bg-hover: #0A0A0A;
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-border-focus: #FFFFFF;
 
-  --glass-bg: rgba(17, 24, 39, 0.9);
-  --glass-bg-hover: rgba(31, 41, 55, 1);
-  --glass-border: #374151;
-  --glass-border-focus: #60A5FA;
-
-  --shadow-glow: 0 0 20px rgba(59, 130, 246, 0.25);
-  --glass-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+  --line: rgba(255, 255, 255, 0.1);
+  --line-strong: rgba(255, 255, 255, 0.2);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -185,3 +167,4 @@
     scroll-behavior: auto !important;
   }
 }
+

@@ -40,7 +40,7 @@
   <div class="builder-toolbar">
     <button class="btn btn-ghost btn-sm" id="btnBackTop"><i class="fa-solid fa-arrow-left"></i> Workspace</button>
     <div style="display:flex; align-items:center; gap:12px;">
-      <span style="font-family: var(--font-mono); font-size: 11px; font-weight:600; color: #0284C7; text-transform: uppercase; letter-spacing:0.1em;">AI RESUME STUDIO</span>
+      <span style="font-family: var(--font-mono); font-size: 11px; font-weight:600; color: var(--ink-950); text-transform: uppercase; letter-spacing:0.1em;">AI RESUME STUDIO</span>
       <input type="text" class="title-input" id="resumeTitle" value="Untitled Resume" aria-label="Resume title">
     </div>
     <div class="toolbar-actions">
@@ -48,8 +48,8 @@
       <button class="btn btn-ghost btn-sm" id="btnHistory"><i class="fa-solid fa-clock-rotate-left"></i> Versions</button>
       <a href="ats-checker.html" class="btn btn-ghost btn-sm"><i class="fa-solid fa-gauge-high"></i> ATS Score</a>
       <button class="btn btn-ghost btn-sm" id="btnUndo"><i class="fa-solid fa-undo"></i> Undo</button>
-      <button class="btn btn-primary btn-sm" id="btnDownload" style="background:#111111; color:#FFFFFF; border:none;"><i class="fa-solid fa-download"></i> PDF</button>
-      <button class="btn btn-primary btn-sm" id="btnSave" style="background:#0284C7; color:#FFFFFF; border:none; font-weight:600;"><i class="fa-solid fa-floppy-disk"></i> Save Resume</button>
+      <button class="btn btn-primary btn-sm" id="btnDownload" style="background:var(--ink-950); color:var(--paper-0); border:none;"><i class="fa-solid fa-download"></i> PDF</button>
+      <button class="btn btn-primary btn-sm" id="btnSave" style="background:var(--paper-0); color:var(--ink-950); border:1px solid var(--ink-950); font-weight:600;"><i class="fa-solid fa-floppy-disk"></i> Save Resume</button>
       <button class="btn btn-ghost btn-sm" id="btnRetry" style="display:none">Retry</button>
     </div>
   </div>
@@ -160,12 +160,12 @@
       </div>
 
       <!-- Contextual AI Resume Quality Insights Panel -->
-      <div id="aiQualityPanel" style="margin-top: 16px; background: #ECEAE4; border: 1px solid #D6D3CC; border-radius: 6px; padding: 14px; color: #111111;">
-        <div style="font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: #0284C7; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;">
+      <div id="aiQualityPanel" style="margin-top: 16px; background: var(--paper-100); border: 1px solid var(--line); border-radius: 6px; padding: 14px; color: var(--ink-950);">
+        <div style="font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-950); margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;">
           <span><i class="fa-solid fa-wand-magic-sparkles"></i> AI Insights</span>
-          <button type="button" id="btnRunAiInsights" style="background: none; border: none; font-size: 9px; color: #0284C7; cursor: pointer; text-decoration: underline; font-weight: 600;">Analyze</button>
+          <button type="button" id="btnRunAiInsights" style="background: none; border: none; font-size: 9px; color: var(--ink-950); cursor: pointer; text-decoration: underline; font-weight: 600;">Analyze</button>
         </div>
-        <div id="aiQualityContent" style="font-size: 11px; color: #6B6B67; line-height: 1.4;">
+        <div id="aiQualityContent" style="font-size: 11px; color: var(--ink-600); line-height: 1.4;">
           Click "Analyze" to evaluate summary specificity, bullet impact & ATS keyword coverage.
         </div>
       </div>
@@ -180,7 +180,7 @@
           <div class="field">
             <label>Full name *</label>
             <input type="text" id="f_fullName" placeholder="Jane Doe">
-            <div id="err_fullName" style="display:none; color:#DC2626; font-size:11px; margin-top:3px; font-weight:500;">Please enter your full name.</div>
+            <div id="err_fullName" style="display:none; color:var(--ink-950); font-size:11px; margin-top:3px; font-weight:500;">Please enter your full name.</div>
           </div>
           <div class="field"><label>Professional title</label><input type="text" id="f_headline" placeholder="Web Developer"></div>
         </div>
@@ -188,7 +188,7 @@
           <div class="field">
             <label>Email *</label>
             <input type="email" id="f_email" placeholder="jane@email.com">
-            <div id="err_email" style="display:none; color:#DC2626; font-size:11px; margin-top:3px; font-weight:500;">Please enter a valid email address.</div>
+            <div id="err_email" style="display:none; color:var(--ink-950); font-size:11px; margin-top:3px; font-weight:500;">Please enter a valid email address.</div>
           </div>
           <div class="field"><label>Phone</label><input type="tel" id="f_phone" placeholder="+1 555 000 0000"></div>
         </div>
@@ -345,7 +345,7 @@
         <p style="margin-bottom:var(--sp-4); font-size:var(--fs-sm); color:var(--ink-600)">Choose a professional layout template. Changes render live in the A4 preview.</p>
         <div class="field" style="margin-bottom: 20px;">
           <label>Selected Template</label>
-          <select id="selTemplateSection" style="width: 100%; padding: 10px 14px; font-size: 13px; border-radius: 6px; border: 1px solid #D6D3CC;">
+          <select id="selTemplateSection" style="width: 100%; padding: 10px 14px; font-size: 13px; border-radius: 6px; border: 1px solid var(--line);">
             <option value="modern-professional">Modern Professional (Recommended)</option>
             <option value="classic-ats">Classic ATS Standard</option>
             <option value="minimal-ats">Minimal ATS Clean</option>
@@ -371,7 +371,7 @@
 
         <div style="display:flex; justify-content:space-between; margin-top:var(--sp-4)">
           <button class="btn btn-ghost btn-sm" onclick="document.getElementById('btnBack').click()">Back</button>
-          <button class="btn btn-primary" id="btnSaveBottom" style="flex:1; margin-left:var(--sp-3); background:#0284C7; color:#FFFFFF; border:none; font-weight:600;"><i class="fa-solid fa-floppy-disk"></i> Save Resume</button>
+          <button class="btn btn-primary" id="btnSaveBottom" style="flex:1; margin-left:var(--sp-3); background:var(--ink-950); color:var(--paper-0); border:none; font-weight:600;"><i class="fa-solid fa-floppy-disk"></i> Save Resume</button>
         </div>
         <div style="margin-top:var(--sp-3)">
           <a href="ats-checker.html" class="btn btn-ghost" style="width:100%; text-align:center;"><i class="fa-solid fa-gauge-high"></i> Verify ATS Score</a>

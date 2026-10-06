@@ -182,7 +182,7 @@
   border-radius: var(--radius-pill); 
   background: var(--score-mid-bg); 
   color: var(--score-mid); 
-  border: 1px solid rgba(245, 158, 11, 0.15);
+  border: 1px solid var(--line);
 }
 
 .suggestion-list li { 

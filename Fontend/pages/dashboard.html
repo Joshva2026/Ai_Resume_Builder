@@ -17,11 +17,11 @@
 <style>
 /* AI Career Workspace Specifics */
 .dashboard-greeting {
-  background: #FFFFFF;
-  border: 1px solid #D6D3CC;
+  background: var(--paper-0);
+  border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   padding: 24px 28px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.02);
+  box-shadow: var(--shadow-sm);
   margin-bottom: 24px;
   display: flex;
   justify-content: space-between;
@@ -40,13 +40,13 @@
 .dashboard-greeting h1 {
   font-family: var(--font-display);
   font-size: 26px;
-  font-weight: 300;
-  color: #111111;
+  font-weight: 700;
+  color: var(--ink-950);
   letter-spacing: -0.02em;
   margin-bottom: 4px;
 }
 .dashboard-greeting p {
-  color: #6B6B67;
+  color: var(--ink-600);
   font-size: 14px;
 }
 
@@ -55,17 +55,17 @@
   display: flex;
   gap: 8px;
   margin-bottom: 24px;
-  background: #ECEAE4;
+  background: var(--paper-50);
   padding: 6px;
   border-radius: var(--radius-md);
-  border: 1px solid #D6D3CC;
+  border: 1px solid var(--line);
   overflow-x: auto;
 }
 .spatial-workspace-tab {
   padding: 8px 16px;
   font-size: 12px;
   font-weight: 500;
-  color: #6B6B67;
+  color: var(--ink-600);
   border-radius: 4px;
   cursor: pointer;
   border: none;
@@ -77,17 +77,17 @@
   transition: all 0.2s ease;
 }
 .spatial-workspace-tab:hover {
-  color: #111111;
-  background: rgba(255, 255, 255, 0.5);
+  color: var(--ink-950);
+  background: var(--paper-100);
 }
 .spatial-workspace-tab.active {
-  background: #FFFFFF;
-  color: #111111;
+  background: var(--paper-0);
+  color: var(--ink-950);
   font-weight: 600;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  box-shadow: var(--shadow-sm);
 }
 .spatial-workspace-tab.active i {
-  color: #0284C7;
+  color: var(--ink-950);
 }
 
 .health-grid {
@@ -107,31 +107,31 @@
   }
 }
 .health-card {
-  background: #FFFFFF;
-  border: 1px solid #D6D3CC;
+  background: var(--paper-0);
+  border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   padding: 18px 20px;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+  box-shadow: var(--shadow-sm);
   transition: all 0.2s ease;
 }
 .health-card:hover {
   transform: translateY(-2px);
-  border-color: #0284C7;
-  box-shadow: 0 6px 20px rgba(2, 132, 199, 0.08);
+  border-color: var(--ink-950);
+  box-shadow: var(--shadow-md);
 }
 .health-card h4 {
   font-size: 10px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #6B6B67;
+  color: var(--ink-600);
   margin-bottom: 12px;
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 .health-card h4 i {
-  color: #0284C7;
+  color: var(--ink-950);
 }
 .health-card .score-row {
   display: flex;
@@ -143,20 +143,20 @@
   font-size: 28px;
   font-weight: 300;
   font-family: var(--font-display);
-  color: #111111;
+  color: var(--ink-950);
 }
 .health-card .score-pct {
   font-size: 11px;
-  color: #166534;
-  font-weight: 500;
+  color: var(--ink-950);
+  font-weight: 600;
 }
 .health-card .score-pct.neutral {
-  color: #6B6B67;
+  color: var(--ink-600);
 }
 .health-card .progress-track {
   width: 100%;
   height: 4px;
-  background: #ECEAE4;
+  background: var(--paper-100);
   border-radius: 2px;
   overflow: hidden;
   margin-bottom: 8px;
@@ -164,7 +164,7 @@
 .health-card .progress-fill {
   height: 100%;
   border-radius: 2px;
-  background: #0284C7;
+  background: var(--ink-950);
   transition: width 0.4s ease;
 }
 
@@ -182,11 +182,11 @@
 }
 
 .panel {
-  background: #FFFFFF;
-  border: 1px solid #D6D3CC;
+  background: var(--paper-0);
+  border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   padding: 20px;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+  box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
 }
@@ -196,14 +196,14 @@
   justify-content: space-between;
   align-items: center;
   margin-bottom: 16px;
-  border-bottom: 1px solid #ECEAE4;
+  border-bottom: 1px solid var(--line);
   padding-bottom: 10px;
 }
 .panel-head h3 {
   font-size: 16px;
-  font-weight: 400;
+  font-weight: 600;
   font-family: var(--font-display);
-  color: #111111;
+  color: var(--ink-950);
 }
 
 /* Recent Resumes list styles */
@@ -218,8 +218,8 @@
   align-items: center;
   padding: 14px;
   border-radius: var(--radius-md);
-  background: #F3F1EC;
-  border: 1px solid #D6D3CC;
+  background: var(--paper-50);
+  border: 1px solid var(--line);
   transition: all 0.2s ease;
 }
 @media (max-width: 640px) {
@@ -234,8 +234,8 @@
   }
 }
 .resume-list-item:hover {
-  background: #FFFFFF;
-  border-color: #0284C7;
+  background: var(--paper-0);
+  border-color: var(--ink-950);
 }
 .resume-item-info {
   display: flex;
@@ -244,24 +244,25 @@
 }
 .resume-item-icon {
   font-size: 16px;
-  color: #0284C7;
-  background: #E0F2FE;
+  color: var(--ink-950);
+  background: var(--paper-100);
   width: 36px;
   height: 36px;
   border-radius: 6px;
   display: flex;
   align-items: center;
   justify-content: center;
+  border: 1px solid var(--line);
 }
 .resume-item-details h4 {
   font-size: 13px;
   font-weight: 600;
-  color: #111111;
+  color: var(--ink-950);
   margin-bottom: 2px;
 }
 .resume-item-details p {
   font-size: 11px;
-  color: #6B6B67;
+  color: var(--ink-600);
 }
 .resume-item-actions {
   display: flex;
@@ -279,20 +280,10 @@
   align-items: center;
   justify-content: center;
 }
-.score-badge.high {
-  background: #DCFCE7;
-  color: #166534;
-  border: 1px solid #86EFAC;
-}
-.score-badge.mid {
-  background: #FEF3C7;
-  color: #92400E;
-  border: 1px solid #FDE68A;
-}
-.score-badge.low {
-  background: #FEE2E2;
-  color: #991B1B;
-  border: 1px solid #FCA5A5;
+.score-badge.high, .score-badge.mid, .score-badge.low {
+  background: var(--paper-0);
+  color: var(--ink-950);
+  border: 1px solid var(--ink-950);
 }
 
 .action-dropdown {
@@ -304,16 +295,16 @@
   position: absolute;
   bottom: 100%;
   right: 0;
-  background: #FFFFFF;
-  border: 1px solid #D6D3CC;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  background: var(--paper-0);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-md);
   border-radius: var(--radius-md);
   z-index: 10;
   min-width: 160px;
   padding: 6px 0;
 }
 .dropdown-content button {
-  color: #6B6B67;
+  color: var(--ink-600);
   padding: 8px 14px;
   text-decoration: none;
   display: block;
@@ -327,8 +318,8 @@
   transition: all 0.15s ease;
 }
 .dropdown-content button:hover {
-  background: #F3F1EC;
-  color: #111111;
+  background: var(--paper-50);
+  color: var(--ink-950);
 }
 .dropdown-content i {
   margin-right: 8px;
@@ -349,27 +340,28 @@
   align-items: flex-start;
   gap: 12px;
   padding: 12px;
-  background: #F3F1EC;
-  border: 1px solid #D6D3CC;
+  background: var(--paper-50);
+  border: 1px solid var(--line);
   border-radius: var(--radius-sm);
 }
 .suggestion-item i {
-  color: #0284C7;
+  color: var(--ink-950);
   font-size: 13px;
   margin-top: 2px;
-  background: #E0F2FE;
+  background: var(--paper-0);
   padding: 6px;
   border-radius: 4px;
+  border: 1px solid var(--line);
 }
 .suggestion-item-text h4 {
   font-size: 12px;
   font-weight: 600;
-  color: #111111;
+  color: var(--ink-950);
   margin-bottom: 2px;
 }
 .suggestion-item-text p {
   font-size: 11px;
-  color: #6B6B67;
+  color: var(--ink-600);
   line-height: 1.4;
 }
 </style>
@@ -396,11 +388,11 @@
 <template id="dashboardTemplate">
   <div class="dashboard-greeting">
     <div>
-      <div style="font-size: 10px; font-family: var(--font-mono); color: #0284C7; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4px;">AI CAREER WORKSPACE</div>
+      <div style="font-size: 10px; font-family: var(--font-mono); color: var(--ink-950); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4px;">AI CAREER WORKSPACE</div>
       <h1 id="greetingName">Good morning, John! ☕</h1>
       <p style="margin: 0;">Build, optimize and deploy your career documents.</p>
     </div>
-    <a href="resume-builder.html" class="btn btn-primary" style="background: #111111; color: #FFFFFF; border: none; font-weight: 600; padding: 10px 18px; border-radius: 6px;"><i class="fa-solid fa-plus" style="margin-right: 6px;"></i> New Resume</a>
+    <a href="resume-builder.html" class="btn btn-primary" style="font-weight: 600; padding: 10px 18px; border-radius: 6px;"><i class="fa-solid fa-plus" style="margin-right: 6px;"></i> New Resume</a>
   </div>
 
   <!-- Spatial Workspace Capability Switcher Bar -->
@@ -461,10 +453,10 @@
         <h3>Recent Resumes</h3>
       </div>
       <div class="resume-list-container" id="resumeGrid">
-        <div class="resume-list-item" style="border-style: dashed; background: transparent; cursor: pointer; justify-content: center; opacity: 0.75;" onclick="window.location.href='resume-builder.html'">
+        <div class="resume-list-item" style="border-style: dashed; background: transparent; cursor: pointer; justify-content: center;" onclick="window.location.href='resume-builder.html'">
           <div style="display:flex; align-items:center; gap:8px;">
-            <i class="fa-solid fa-circle-plus" style="color: #0284C7;"></i>
-            <span style="font-size: 12px; font-weight:600; color:#111111;">Create New Resume</span>
+            <i class="fa-solid fa-circle-plus" style="color: var(--ink-950);"></i>
+            <span style="font-size: 12px; font-weight:600; color:var(--ink-950);">Create New Resume</span>
           </div>
         </div>
       </div>
@@ -497,7 +489,7 @@
           </div>
         </div>
       </div>
-      <a href="ai-assistant.html" class="btn btn-ghost btn-sm" style="margin-top: 16px; text-align: center; justify-content: center; width: 100%; border: 1px solid #D6D3CC; color: #111111; font-weight: 500;">See All Recommendations</a>
+      <a href="ai-assistant.html" class="btn btn-ghost btn-sm" style="margin-top: 16px; text-align: center; justify-content: center; width: 100%;">See All Recommendations</a>
     </div>
   </div>
 </template>
@@ -633,7 +625,7 @@ async function loadDashboard() {
                 <button onclick="duplicateResume(${r.id})"><i class="fa-solid fa-copy"></i> Duplicate</button>
                 <button onclick="downloadPdf(${r.id})"><i class="fa-solid fa-file-pdf"></i> Download PDF</button>
                 <button onclick="viewVersions(${r.id})"><i class="fa-solid fa-clock-rotate-left"></i> Versions</button>
-                <button onclick="deleteResume(${r.id})" style="color:var(--score-low)"><i class="fa-solid fa-trash"></i> Delete</button>
+                <button onclick="deleteResume(${r.id})"><i class="fa-solid fa-trash"></i> Delete</button>
               </div>
             </div>
           </div>

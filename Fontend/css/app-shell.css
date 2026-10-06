@@ -90,7 +90,7 @@
 }
 
 .side-nav a:hover i {
-  color: #0284C7;
+  color: #000000;
 }
 
 .side-nav a.active {
@@ -102,7 +102,7 @@
 }
 
 .side-nav a.active i {
-  color: #0284C7;
+  color: #000000;
 }
 
 .side-nav .nav-group-label {
@@ -202,8 +202,8 @@
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
-  color: var(--ink-950);
+  background: var(--ink-950);
+  color: var(--paper-0);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -515,18 +515,18 @@
 }
 
 .rf-modal-icon.danger {
-  background: rgba(239, 68, 68, 0.12);
-  color: var(--score-low, #ef4444);
+  background: var(--paper-100);
+  color: var(--ink-950);
 }
 
 .rf-modal-icon.info {
-  background: rgba(37, 99, 235, 0.12);
-  color: var(--primary, #2563eb);
+  background: var(--paper-100);
+  color: var(--ink-950);
 }
 
 .rf-modal-icon.warning {
-  background: rgba(245, 158, 11, 0.12);
-  color: var(--score-mid);
+  background: var(--paper-100);
+  color: var(--ink-950);
 }
 
 .rf-modal-title {

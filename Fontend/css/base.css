@@ -16,8 +16,7 @@ body {
   font-size: var(--fs-base);
   line-height: 1.5;
   color: var(--ink-950);
-  background: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.05), var(--bg-ocean) 60%);
-  background-attachment: fixed;
+  background: var(--bg-ocean);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
@@ -82,7 +81,7 @@ p {
 }
 
 ::selection {
-  background: rgba(56, 189, 248, 0.2);
+  background: #000000;
   color: #FFFFFF;
 }
 
@@ -147,20 +146,17 @@ p {
 
 /* ---- Component: Cards ---- */
 .card {
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
+  background: var(--paper-0);
+  border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   padding: var(--sp-5);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  box-shadow: var(--glass-shadow);
   transition: transform var(--dur-base) var(--ease-out),
               border-color var(--dur-base) var(--ease-out),
               box-shadow var(--dur-base) var(--ease-out);
 }
 .card:hover {
-  border-color: var(--line-strong);
-  box-shadow: var(--shadow-glow);
+  border-color: var(--ink-950);
+  box-shadow: var(--shadow-md);
   transform: translateY(-2px);
 }
 
@@ -177,9 +173,9 @@ p {
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
-.badge-success { background: var(--score-high-bg); color: var(--score-high); box-shadow: 0 0 10px rgba(16, 185, 129, 0.1); }
-.badge-warning { background: var(--score-mid-bg); color: var(--score-mid); box-shadow: 0 0 10px rgba(245, 158, 11, 0.1); }
-.badge-danger { background: var(--score-low-bg); color: var(--score-low); box-shadow: 0 0 10px rgba(239, 68, 68, 0.1); }
+.badge-success { background: var(--paper-100); color: var(--ink-950); border: 1px solid var(--line); }
+.badge-warning { background: var(--paper-100); color: var(--ink-950); border: 1px solid var(--line); }
+.badge-danger { background: var(--paper-100); color: var(--ink-950); border: 1px solid var(--line); }
 
 /* ---- Component: Buttons ---- */
 .btn {
@@ -192,13 +188,13 @@ p {
   font-weight: 600;
   font-size: var(--fs-sm);
   border: 1px solid transparent;
-  transition: all var(--dur-fast) var(--ease-out);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s, color 0.2s, border-color 0.2s;
   white-space: nowrap;
   user-select: none;
 }
 
 .btn:active {
-  transform: scale(0.98);
+  transform: scale(0.95);
 }
 
 .btn:disabled {
@@ -209,40 +205,37 @@ p {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
-  color: var(--ink-950);
-  box-shadow: var(--shadow-glow);
+  background: var(--ink-950);
+  color: var(--paper-0);
   border: none;
 }
 .btn-primary:hover {
-  filter: brightness(1.1);
-  box-shadow: 0 0 24px rgba(37, 99, 235, 0.25), var(--shadow-glow);
+  background: var(--ink-800);
   transform: translateY(-1px);
 }
 .btn-primary:focus-visible {
-  box-shadow: 0 0 0 3px var(--signal-100);
+  box-shadow: 0 0 0 3px var(--line);
 }
 
 .btn-accent {
-  background: var(--accent);
+  background: var(--paper-0);
   color: var(--ink-950);
-  box-shadow: var(--shadow-glow-accent);
+  border: 1px solid var(--ink-950);
 }
 .btn-accent:hover {
-  background: var(--accent-glow);
-  box-shadow: 0 0 20px rgba(59, 130, 246, 0.25);
+  background: var(--paper-100);
   transform: translateY(-1px);
 }
 
 .btn-ghost {
-  background: rgba(255, 255, 255, 0.03);
-  color: var(--ink-800);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: transparent;
+  color: var(--ink-600);
+  border: 1px solid transparent;
 }
 .btn-ghost:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--paper-100);
   color: var(--ink-950);
-  border-color: var(--primary);
+  border-color: var(--line);
   transform: translateY(-1px);
 }
 
@@ -254,16 +247,16 @@ p {
 .btn-light:hover {
   background: var(--paper-100);
   box-shadow: var(--shadow-sm);
-  color: var(--primary);
+  color: var(--ink-950);
 }
 
 .btn-danger {
-  background: var(--score-low);
-  color: #FFFFFF; /* Danger buttons remain white text */
+  background: var(--ink-950);
+  color: #FFFFFF;
 }
 .btn-danger:hover {
-  background: #DC2626;
-  box-shadow: 0 0 16px rgba(239, 68, 68, 0.3);
+  background: var(--ink-800);
+  box-shadow: var(--shadow-sm);
 }
 
 .btn-lg {
@@ -283,14 +276,14 @@ p {
 .btn-text {
   background: none;
   border: none;
-  color: var(--primary);
+  color: var(--ink-950);
   font-weight: 600;
   font-size: var(--fs-sm);
   padding: var(--sp-1) 0;
   transition: color var(--dur-fast);
 }
 .btn-text:hover {
-  color: var(--accent);
+  color: var(--ink-700);
 }
 
 /* Spinner for loading button state */
@@ -372,8 +365,8 @@ p {
 .field textarea:focus,
 .field select:focus {
   outline: none;
-  border-color: var(--primary);
-  box-shadow: 0 0 14px rgba(216, 222, 233, 0.25);
+  border-color: var(--ink-950);
+  box-shadow: none;
   background: var(--paper-50);
 }
 
@@ -429,7 +422,7 @@ p {
 
 /* Loading/Error Skeleton States */
 .skeleton {
-  background: linear-gradient(90deg, rgba(255,255,255,0.03) 25%, rgba(255,255,255,0.08) 37%, rgba(255,255,255,0.03) 63%);
+  background: linear-gradient(90deg, var(--paper-50) 25%, var(--paper-100) 37%, var(--paper-50) 63%);
   background-size: 400% 100%;
   animation: skeletonLoading 1.4s ease infinite;
 }

@@ -98,8 +98,8 @@
 }
 
 @keyframes pulseGlow {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(108, 92, 255, 0); }
-  50%       { box-shadow: 0 0 0 8px rgba(108, 92, 255, 0.12); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0, 0, 0, 0); }
+  50%       { box-shadow: 0 0 0 8px rgba(0, 0, 0, 0.12); }
 }
 
 @keyframes shimmer {
@@ -168,9 +168,9 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 800px 500px at 85% -10%, rgba(108,92,255,0.20), transparent 60%),
-    radial-gradient(ellipse 600px 400px at -10% 30%, rgba(31,181,116,0.12), transparent 55%),
-    radial-gradient(ellipse 400px 300px at 50% 100%, rgba(108,92,255,0.08), transparent 60%);
+    radial-gradient(ellipse 800px 500px at 85% -10%, rgba(0,0,0,0.03), transparent 60%),
+    radial-gradient(ellipse 600px 400px at -10% 30%, rgba(0,0,0,0.02), transparent 55%),
+    radial-gradient(ellipse 400px 300px at 50% 100%, rgba(0,0,0,0.04), transparent 60%);
   background-size: 200% 200%;
   animation: gradientShift 12s ease infinite;
   pointer-events: none;
@@ -258,8 +258,8 @@
 /* ── PRICING CARD GLOW ───────────────────────────────────────────────────── */
 
 .price-card:not(.featured):hover {
-  border-color: var(--signal-400);
-  box-shadow: 0 0 0 1px rgba(108,92,255,0.15), var(--shadow-md);
+  border-color: var(--ink-950);
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.15), var(--shadow-md);
 }
 .price-card.featured {
   animation: borderGlow 3s ease infinite;
@@ -319,7 +319,7 @@
   top: 0;
   left: 0;
   height: 3px;
-  background: linear-gradient(90deg, var(--signal-500), var(--score-high));
+  background: var(--ink-950);
   z-index: 9998;
   width: 0%;
   transition: width 0.1s linear;
@@ -359,7 +359,7 @@
   height: 8px;
   border-radius: 50%;
   background: var(--score-high);
-  box-shadow: 0 0 0 0 rgba(31,181,116,0.4);
+  box-shadow: 0 0 0 0 rgba(0,0,0,0.4);
   animation: ping 1.5s ease-out infinite;
 }
 

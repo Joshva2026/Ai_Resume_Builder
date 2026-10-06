@@ -540,43 +540,6 @@ Return ONLY a JSON object matching this schema, with no markdown code blocks:
   });
 }
 
-async function generateCoverLetter(resumeText, jobTitle, companyName, jobDescription = '') {
-  const ai = getAiClient();
-  if (!ai) {
-    throw new Error('AI service is not configured.');
-  }
-
-  try {
-    const prompt = `You are a professional cover letter writer.
-    Generate a tailored cover letter for the role of "${jobTitle}" at "${companyName}".
-    Use the following resume context to extract relevant achievements and skills. Only use information provided in the resume context, do not fabricate accomplishments.
-    
-    Resume Context:
-    ${resumeText}
-    
-    Job Description (if provided):
-    ${jobDescription}
-    
-    Return ONLY a JSON object matching this schema, with no markdown code blocks:
-    {
-      "letter": "Dear Hiring Manager... \\n\\nSincerely, \\n[Name]"
-    }`;
-
-    const response = await ai.models.generateContent({
-      model: GEMINI_MODEL,
-      contents: prompt,
-      config: {
-        responseMimeType: "application/json",
-      }
-    });
-
-    return JSON.parse(response.text);
-  } catch (error) {
-    console.error('Gemini Cover Letter API Error:', error.message);
-    throw new Error('Failed to generate cover letter with AI');
-  }
-}
-
 // ==========================================
 // STRUCTURED RESUME ANALYSIS & IMPROVEMENT
 // ==========================================
