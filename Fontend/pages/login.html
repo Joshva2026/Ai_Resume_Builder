@@ -78,10 +78,10 @@
 
       <div class="form-error" id="formError"><i class="fa-solid fa-circle-exclamation"></i><span></span></div>
 
-      <form id="loginForm" novalidate>
+      <form id="loginForm">
         <div class="field">
-          <label for="email">Email Address or Username</label>
-          <input type="text" id="email" name="email" placeholder="you@example.com or username" required autocomplete="username">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required autocomplete="username">
         </div>
         <div class="field">
           <label for="password">Password</label>
@@ -137,9 +137,10 @@ document.getElementById('loginForm').addEventListener('submit', async (e) => {
 
   const email    = document.getElementById('email').value.trim();
   const password = document.getElementById('password').value;
+  const normalizedEmail = email.toLowerCase();
 
   if (!email || !password) {
-    errorBox.querySelector('span').textContent = 'Please enter both your email/username and password.';
+    errorBox.querySelector('span').textContent = 'Please enter both your email address and password.';
     errorBox.classList.add('is-visible');
     return;
   }
@@ -149,13 +150,13 @@ document.getElementById('loginForm').addEventListener('submit', async (e) => {
   spinner.style.display = 'inline-block';
 
   try {
-    await ApiService.auth.login({ email, password });
+    await ApiService.auth.login({ email: normalizedEmail, password });
     btnText.textContent = 'Success! ✓';
     submitBtn.style.background = 'var(--score-high)';
     setTimeout(() => { window.location.href = 'dashboard.html'; }, 300);
   } catch (err) {
     const msg = err.message || 'Invalid credentials. Please check your email and password.';
-    errorBox.querySelector('span').innerHTML = `${msg} <br><small style="opacity:0.85">Need an account? <a href="register.html" style="color:var(--brand-300);text-decoration:underline;">Create a free account</a>.</small>`;
+    errorBox.querySelector('span').textContent = msg;
     errorBox.classList.add('is-visible');
     errorBox.style.animation = 'bounceIn 0.35s var(--ease-out)';
     submitBtn.disabled = false;
@@ -178,7 +179,7 @@ async function handleSocialLogin(provider) {
     setTimeout(() => { window.location.href = 'dashboard.html'; }, 300);
   } catch (err) {
     if (btn) btn.innerHTML = originalHtml;
-    errorBox.querySelector('span').innerHTML = `<strong>${provider.toUpperCase()} Sign-in:</strong> ${err.message || 'Social sign-in failed.'}`;
+    errorBox.querySelector('span').textContent = `${provider.toUpperCase()} Sign-in: ${err.message || 'Social sign-in failed.'}`;
     errorBox.classList.add('is-visible');
   }
 }

@@ -223,11 +223,28 @@ describe('ResumeForge Comprehensive Production Verification Suite', () => {
 
   const testEmail = `user_${Date.now()}@example.com`;
 
+  test('registration rejects invalid and incomplete account details', async () => {
+    const missingName = await request(app)
+      .post('/api/auth/register')
+      .send({ email: testEmail, password: 'password123', firstName: 'Test' });
+    expect(missingName.status).toBe(400);
+
+    const invalidEmail = await request(app)
+      .post('/api/auth/register')
+      .send({ email: 'not-an-email', password: 'password123', firstName: 'Test', lastName: 'User' });
+    expect(invalidEmail.status).toBe(400);
+
+    const shortPassword = await request(app)
+      .post('/api/auth/register')
+      .send({ email: testEmail, password: 'short', firstName: 'Test', lastName: 'User' });
+    expect(shortPassword.status).toBe(400);
+  });
+
   test('2. POST /api/auth/register creates user and generates JWT tokens', async () => {
     const res = await request(app)
       .post('/api/auth/register')
       .send({
-        email: testEmail,
+        email: testEmail.toUpperCase(),
         password: 'password123',
         firstName: 'Test',
         lastName: 'User'
@@ -249,7 +266,7 @@ describe('ResumeForge Comprehensive Production Verification Suite', () => {
     const res = await request(app)
       .post('/api/auth/login')
       .send({
-        email: 'tester@example.com',
+          email: testEmail.toUpperCase(),
         password: 'password123'
       });
 

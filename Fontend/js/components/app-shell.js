@@ -62,6 +62,7 @@ const AppShell = (() => {
             </div>
           </nav>
         </aside>
+        <button class="sidebar-backdrop" id="sidebarBackdrop" type="button" aria-label="Close navigation" aria-hidden="true" tabindex="-1"></button>
 
         <div class="app-main">
           <header class="app-topbar">
@@ -117,14 +118,34 @@ const AppShell = (() => {
 
     const sidebar = document.getElementById('appSidebar');
     const sidebarToggle = document.getElementById('sidebarToggle');
+    const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+    const closeSidebar = (restoreFocus = false) => {
+      sidebar.classList.remove('is-open');
+      sidebarToggle.setAttribute('aria-expanded', 'false');
+      sidebarBackdrop.classList.remove('is-visible');
+      sidebarBackdrop.setAttribute('aria-hidden', 'true');
+      if (restoreFocus) sidebarToggle.focus();
+    };
+
     sidebarToggle.addEventListener('click', () => {
-      sidebarToggle.setAttribute('aria-expanded', String(sidebar.classList.toggle('is-open')));
+      const isOpen = sidebar.classList.toggle('is-open');
+      sidebarToggle.setAttribute('aria-expanded', String(isOpen));
+      sidebarBackdrop.classList.toggle('is-visible', isOpen);
+      sidebarBackdrop.setAttribute('aria-hidden', String(!isOpen));
+      if (isOpen) {
+        (sidebar.querySelector('.side-nav a.active') || sidebar.querySelector('.side-nav a'))?.focus();
+      }
+    });
+    sidebarBackdrop.addEventListener('click', () => closeSidebar(true));
+    sidebar.querySelector('.side-nav').addEventListener('click', event => {
+      if (event.target.closest('a')) closeSidebar();
     });
     root.addEventListener('keydown', event => {
       if (event.key !== 'Escape' || !sidebar.classList.contains('is-open')) return;
-      sidebar.classList.remove('is-open');
-      sidebarToggle.setAttribute('aria-expanded', 'false');
-      sidebarToggle.focus();
+      closeSidebar(true);
+    });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 980 && sidebar.classList.contains('is-open')) closeSidebar();
     });
 
     // Theme Toggle Initialization

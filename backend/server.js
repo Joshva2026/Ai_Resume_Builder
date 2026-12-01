@@ -631,18 +631,29 @@ const initializeDatabase = async () => {
 
 app.post('/api/auth/register', async (req, res) => {
   try {
-    const { email, password, firstName, lastName } = req.body;
+    const email = typeof req.body.email === 'string' ? req.body.email.trim().toLowerCase() : '';
+    const password = typeof req.body.password === 'string' ? req.body.password : '';
+    const firstName = typeof req.body.firstName === 'string' ? req.body.firstName.trim() : '';
+    const lastName = typeof req.body.lastName === 'string' ? req.body.lastName.trim() : '';
 
     console.log('[REGISTER] request received for email:', email ? email.substring(0, 3) + '***' : undefined);
 
-    if (!email || !password) {
-      console.warn('[REGISTER] payload validation failed: missing email or password');
-      return res.status(400).json({ error: 'Email and password required' });
+    if (!email || !password || !firstName || !lastName) {
+      console.warn('[REGISTER] payload validation failed: missing required fields');
+      return res.status(400).json({ error: 'First name, last name, email, and password are required.' });
     }
 
-    if (password.length < 6) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return res.status(400).json({ error: 'Please enter a valid email address.' });
+    }
+
+    if (password.length < 8) {
       console.warn('[REGISTER] payload validation failed: password too short');
-      return res.status(400).json({ error: 'Password must be at least 6 characters long' });
+      return res.status(400).json({ error: 'Password must be at least 8 characters long.' });
+    }
+
+    if (firstName.length > 100 || lastName.length > 100) {
+      return res.status(400).json({ error: 'Names must be 100 characters or fewer.' });
     }
 
     console.log('[REGISTER] checking existing user');
@@ -755,10 +766,11 @@ app.post('/api/auth/register', async (req, res) => {
 
 app.post('/api/auth/login', async (req, res) => {
   try {
-    const { email, password } = req.body;
+    const email = typeof req.body.email === 'string' ? req.body.email.trim().toLowerCase() : '';
+    const password = typeof req.body.password === 'string' ? req.body.password : '';
 
     if (!email || !password) {
-      return res.status(400).json({ error: 'Email and password required' });
+      return res.status(400).json({ error: 'Email and password are required.' });
     }
 
     const user = await db.getUserByEmail(email);

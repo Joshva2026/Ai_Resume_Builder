@@ -3,22 +3,23 @@ const supabase = require('./supabase-client');
 class DbRepository {
   constructor(pool) {
     this.pool = pool;
-    this.isTest = process.env.NODE_ENV === 'test';
+    this.useLocalDatabase = process.env.NODE_ENV !== 'production';
   }
 
   // --- Users ---
   async getUserByEmail(email) {
-    if (this.isTest) {
+    if (this.useLocalDatabase) {
       const [rows] = await this.pool.query('SELECT * FROM users WHERE email = ?', [email]);
       return rows.length ? rows[0] : null;
     }
-    const { data, error } = await supabase.from('users').select('*').eq('email', email);
+    const emailPattern = email.replace(/[\\%_]/g, '\\$&');
+    const { data, error } = await supabase.from('users').select('*').ilike('email', emailPattern);
     if (error) throw error;
     return data.length ? data[0] : null;
   }
 
   async getUserById(id) {
-    if (this.isTest) {
+    if (this.useLocalDatabase) {
       const [rows] = await this.pool.query('SELECT * FROM users WHERE id = ?', [id]);
       return rows.length ? rows[0] : null;
     }
@@ -28,7 +29,7 @@ class DbRepository {
   }
 
   async createUser(email, passwordHash, firstName, lastName) {
-    if (this.isTest) {
+    if (this.useLocalDatabase) {
       const [result] = await this.pool.query(
         'INSERT INTO users (email, password_hash, first_name, last_name) VALUES (?, ?, ?, ?)',
         [email, passwordHash, firstName, lastName]
@@ -43,7 +44,7 @@ class DbRepository {
   }
 
   async deleteUser(userId) {
-    if (this.isTest) {
+    if (this.useLocalDatabase) {
       await this.pool.query('DELETE FROM users WHERE id = ?', [userId]);
       return;
     }
@@ -52,7 +53,7 @@ class DbRepository {
   }
 
   async createProfile(userId) {
-    if (this.isTest) {
+    if (this.useLocalDatabase) {
       await this.pool.query('INSERT INTO profiles (user_id) VALUES (?)', [userId]);
       return;
     }
@@ -61,7 +62,7 @@ class DbRepository {
   }
 
   async createRefreshToken(userId, token, expiresAt) {
-    if (this.isTest) {
+    if (this.useLocalDatabase) {
       await this.pool.query(
         'INSERT INTO refresh_tokens (user_id, token, expires_at) VALUES (?, ?, ?)',
         [userId, token, expiresAt]
@@ -78,7 +79,7 @@ class DbRepository {
 
   // --- Auth & Users (Additional) ---
   async getRefreshToken(token) {
-    if (this.isTest) {
+    if (this.useLocalDatabase) {
       const [rows] = await this.pool.query('SELECT user_id, expires_at, is_revoked FROM refresh_tokens WHERE token = ?', [token]);
       return rows.length ? rows[0] : null;
     }
@@ -87,7 +88,7 @@ class DbRepository {
   }
 
   async deleteRefreshToken(token) {
-    if (this.isTest) {
+    if (this.useLocalDatabase) {
       await this.pool.query('DELETE FROM refresh_tokens WHERE token = ?', [token]);
       return;
     }
@@ -96,7 +97,7 @@ class DbRepository {
   }
 
   async deleteRefreshTokens(userId) {
-    if (this.isTest) {
+    if (this.useLocalDatabase) {
       await this.pool.query('DELETE FROM refresh_tokens WHERE user_id = ?', [userId]);
       return;
     }
@@ -104,7 +105,7 @@ class DbRepository {
   }
 
   async getPasswordReset(tokenHash) {
-    if (this.isTest) {
+    if (this.useLocalDatabase) {
       const [rows] = await this.pool.query('SELECT id, user_id, expires_at, used FROM password_resets WHERE token_hash = ?', [tokenHash]);
       return rows.length ? rows[0] : null;
     }
@@ -113,7 +114,7 @@ class DbRepository {
   }
 
   async createPasswordReset(userId, tokenHash, expiresAt) {
-    if (this.isTest) {
+    if (this.useLocalDatabase) {
       await this.pool.query('UPDATE password_resets SET used = true WHERE user_id = ? AND used = false', [userId]);
       await this.pool.query('INSERT INTO password_resets (user_id, token_hash, expires_at) VALUES (?, ?, ?)', [userId, tokenHash, expiresAt]);
       return;
@@ -123,7 +124,7 @@ class DbRepository {
   }
 
   async updatePassword(userId, passwordHash) {
-    if (this.isTest) {
+    if (this.useLocalDatabase) {
       await this.pool.query('UPDATE users SET password_hash = ? WHERE id = ?', [passwordHash, userId]);
       return;
     }
@@ -131,7 +132,7 @@ class DbRepository {
   }
 
   async markPasswordResetUsed(resetId) {
-    if (this.isTest) {
+    if (this.useLocalDatabase) {
       await this.pool.query('UPDATE password_resets SET used = true WHERE id = ?', [resetId]);
       return;
     }
@@ -139,7 +140,7 @@ class DbRepository {
   }
 
   async getFullUserProfile(userId) {
-    if (this.isTest) {
+    if (this.useLocalDatabase) {
       const [rows] = await this.pool.query(`
         SELECT u.id as user_id, u.email, u.first_name, u.last_name, 
                p.phone, p.location, p.bio, p.profile_image_url, p.linkedin_url, p.portfolio_url, p.github_url
@@ -156,10 +157,9 @@ class DbRepository {
     return { user_id: u.id, email: u.email, first_name: u.first_name, last_name: u.last_name, ...p };
   }
 
-  async 
   // --- Resumes ---
   async getResumesByUser(userId) {
-    if (this.isTest) {
+    if (this.useLocalDatabase) {
       const [rows] = await this.pool.query('SELECT * FROM resumes WHERE user_id = ? ORDER BY updated_at DESC', [userId]);
       return rows;
     }
@@ -168,7 +168,7 @@ class DbRepository {
   }
 
   async getResumeById(id, userId) {
-    if (this.isTest) {
+    if (this.useLocalDatabase) {
       const [rows] = await this.pool.query('SELECT * FROM resumes WHERE id = ? AND user_id = ?', [id, userId]);
       return rows.length ? rows[0] : null;
     }
@@ -177,7 +177,7 @@ class DbRepository {
   }
 
   async createResume(userId, title, content, templateId = null, isPrimary = false, originalFilename = null, source = 'builder', rawText = null) {
-    if (this.isTest) {
+    if (this.useLocalDatabase) {
       const [result] = await this.pool.query(
         'INSERT INTO resumes (user_id, title, content, template_id, is_primary, original_filename, source, raw_text) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
         [userId, title, JSON.stringify(content), templateId, isPrimary, originalFilename, source, rawText]
@@ -193,7 +193,7 @@ class DbRepository {
   }
 
   async updateResume(id, userId, title, content) {
-    if (this.isTest) {
+    if (this.useLocalDatabase) {
       await this.pool.query('UPDATE resumes SET title = ?, content = ?, updated_at = NOW() WHERE id = ? AND user_id = ?', [title, JSON.stringify(content), id, userId]);
       return;
     }
@@ -202,7 +202,7 @@ class DbRepository {
   }
 
   async deleteResume(id, userId) {
-    if (this.isTest) {
+    if (this.useLocalDatabase) {
       await this.pool.query('DELETE FROM resumes WHERE id = ? AND user_id = ?', [id, userId]);
       return;
     }
@@ -212,7 +212,7 @@ class DbRepository {
 
   // --- Resume Versions ---
   async getResumeVersions(resumeId) {
-    if (this.isTest) {
+    if (this.useLocalDatabase) {
       const [rows] = await this.pool.query('SELECT * FROM resume_versions WHERE resume_id = ? ORDER BY version_number DESC', [resumeId]);
       return rows;
     }
@@ -221,7 +221,7 @@ class DbRepository {
   }
 
   async getResumeVersion(versionId, resumeId) {
-    if (this.isTest) {
+    if (this.useLocalDatabase) {
       const [rows] = await this.pool.query('SELECT * FROM resume_versions WHERE id = ? AND resume_id = ?', [versionId, resumeId]);
       return rows.length ? rows[0] : null;
     }
@@ -230,7 +230,7 @@ class DbRepository {
   }
 
   async getMaxVersionNumber(resumeId) {
-    if (this.isTest) {
+    if (this.useLocalDatabase) {
       const [rows] = await this.pool.query('SELECT MAX(version_number) as max_v FROM resume_versions WHERE resume_id = ?', [resumeId]);
       return rows[0] && rows[0].max_v ? rows[0].max_v : 0;
     }
@@ -239,7 +239,7 @@ class DbRepository {
   }
 
   async createResumeVersion(resumeId, versionNumber, content) {
-    if (this.isTest) {
+    if (this.useLocalDatabase) {
       await this.pool.query('INSERT INTO resume_versions (resume_id, version_number, content) VALUES (?, ?, ?)', [resumeId, versionNumber, JSON.stringify(content)]);
       return;
     }
@@ -247,10 +247,9 @@ class DbRepository {
     if (error) throw error;
   }
 
-  async 
   // --- ATS ---
   async getAtsReport(id, userId) {
-    if (this.isTest) {
+    if (this.useLocalDatabase) {
       const [rows] = await this.pool.query('SELECT a.* FROM ats_reports a JOIN resumes r ON a.resume_id = r.id WHERE a.id = ? AND r.user_id = ?', [id, userId]);
       return rows.length ? rows[0] : null;
     }
@@ -264,7 +263,7 @@ class DbRepository {
   }
 
   async getAtsHistory(userId) {
-    if (this.isTest) {
+    if (this.useLocalDatabase) {
       const [rows] = await this.pool.query('SELECT a.id, a.resume_id, a.overall_score, a.created_at, r.title FROM ats_reports a JOIN resumes r ON a.resume_id = r.id WHERE r.user_id = ? ORDER BY a.created_at DESC LIMIT 20', [userId]);
       return rows;
     }
@@ -284,7 +283,7 @@ class DbRepository {
   }
 
   async createAtsReport(resumeId, overallScore, keywordMatch, formattingScore, grammarScore, readabilityScore, missingKeywords, suggestions, detailedFeedback) {
-    if (this.isTest) {
+    if (this.useLocalDatabase) {
       const [result] = await this.pool.query(
         'INSERT INTO ats_reports (resume_id, overall_score, keyword_match, formatting_score, grammar_score, readability_score, missing_keywords, suggestions, detailed_feedback) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
         [resumeId, overallScore, keywordMatch, formattingScore, grammarScore, readabilityScore, JSON.stringify(missingKeywords), JSON.stringify(suggestions), JSON.stringify(detailedFeedback)]
@@ -306,10 +305,9 @@ class DbRepository {
     return data[0].id;
   }
 
-  async 
   // --- Profile & Dashboard ---
   async getDashboardMetrics(userId) {
-    if (this.isTest) {
+    if (this.useLocalDatabase) {
       return { total_resumes: 2, total_ats_scans: 5, avg_ats_score: 85, recent_applications: 0, profile_completion: 80 };
     }
     const { data: resumes } = await supabase.from('resumes').select('id').eq('user_id', userId);
@@ -318,7 +316,7 @@ class DbRepository {
   }
 
   async updateProfile(userId, profileData) {
-    if (this.isTest) {
+    if (this.useLocalDatabase) {
       await this.pool.query(
         'UPDATE profiles SET phone=?, location=?, bio=?, profile_image_url=?, linkedin_url=?, portfolio_url=?, github_url=?, updated_at=NOW() WHERE user_id=?',
         [profileData.phone, profileData.location, profileData.bio, profileData.profile_image_url, profileData.linkedin_url, profileData.portfolio_url, profileData.github_url, userId]
@@ -331,7 +329,7 @@ class DbRepository {
 
   // --- Downloads ---
   async getDownloadHistory(userId) {
-    if (this.isTest) {
+    if (this.useLocalDatabase) {
       const [rows] = await this.pool.query('SELECT d.* FROM downloads d JOIN resumes r ON d.resume_id = r.id WHERE r.user_id = ? ORDER BY d.created_at DESC LIMIT 20', [userId]);
       return rows;
     }
@@ -340,7 +338,7 @@ class DbRepository {
   }
 
   async createDownloadRecord(resumeId, format) {
-    if (this.isTest) {
+    if (this.useLocalDatabase) {
       await this.pool.query('INSERT INTO downloads (resume_id, format) VALUES (?, ?)', [resumeId, format]);
       return;
     }
@@ -350,7 +348,7 @@ class DbRepository {
 
   // --- LinkedIn Reviews ---
   async getLinkedInHistory(userId) {
-    if (this.isTest) {
+    if (this.useLocalDatabase) {
       return [];
     }
     const { data } = await supabase.from('linkedin_reviews').select('*').eq('user_id', userId).order('created_at', { ascending: false }).limit(5);
@@ -358,35 +356,34 @@ class DbRepository {
   }
 
   async createLinkedInReview(userId, score, suggestions, details) {
-    if (this.isTest) return;
+    if (this.useLocalDatabase) return;
     const { error } = await supabase.from('linkedin_reviews').insert([{ user_id: userId, score, suggestions, details }]);
     if (error) throw error;
   }
 
   // --- Cover Letters ---
   async getCoverLetters(userId) {
-    if (this.isTest) return [];
+    if (this.useLocalDatabase) return [];
     const { data } = await supabase.from('cover_letters').select('*').eq('user_id', userId).order('created_at', { ascending: false });
     return data || [];
   }
 
   async createCoverLetter(userId, resumeId, jobTitle, company, content) {
-    if (this.isTest) return { insertId: 1 };
+    if (this.useLocalDatabase) return { insertId: 1 };
     const { data, error } = await supabase.from('cover_letters').insert([{ user_id: userId, resume_id: resumeId, job_title: jobTitle, company, content }]).select('id');
     if (error) throw error;
     return data[0].id;
   }
 
-  async 
   // --- Job Matches ---
   async getJobMatches(userId) {
-    if (this.isTest) return [];
+    if (this.useLocalDatabase) return [];
     const { data } = await supabase.from('job_matches').select('*, resumes!inner(title)').eq('user_id', userId).order('created_at', { ascending: false });
     return data ? data.map(d => ({ ...d, resume_title: d.resumes?.title })) : [];
   }
 
   async createJobMatch(userId, resumeId, jobTitle, company, matchPercentage, strongMatches, missingMatches, recommendations) {
-    if (this.isTest) return { insertId: 1 };
+    if (this.useLocalDatabase) return { insertId: 1 };
     const { error } = await supabase.from('job_matches').insert([{
       user_id: userId, resume_id: resumeId, job_title: jobTitle, company,
       match_percentage: matchPercentage, strong_matches: strongMatches, missing_matches: missingMatches, recommendations
@@ -396,13 +393,13 @@ class DbRepository {
 
   // --- Applications ---
   async getApplications(userId) {
-    if (this.isTest) return [];
+    if (this.useLocalDatabase) return [];
     const { data } = await supabase.from('applications').select('*, resumes!left(title)').eq('user_id', userId).order('applied_date', { ascending: false });
     return data ? data.map(d => ({ ...d, resume_title: d.resumes?.title })) : [];
   }
 
   async createApplication(userId, resumeId, jobTitle, company, location, appliedDate, status, url, notes) {
-    if (this.isTest) return { insertId: 1 };
+    if (this.useLocalDatabase) return { insertId: 1 };
     const { data, error } = await supabase.from('applications').insert([{
       user_id: userId, resume_id: resumeId || null, job_title: jobTitle, company, location, applied_date: appliedDate, status, url, notes
     }]).select('id');
@@ -411,7 +408,7 @@ class DbRepository {
   }
 
   async updateApplication(id, userId, resumeId, jobTitle, company, location, appliedDate, status, url, notes) {
-    if (this.isTest) return;
+    if (this.useLocalDatabase) return;
     const { error } = await supabase.from('applications').update({
       resume_id: resumeId || null, job_title: jobTitle, company, location, applied_date: appliedDate, status, url, notes, updated_at: new Date().toISOString()
     }).eq('id', id).eq('user_id', userId);
@@ -419,26 +416,26 @@ class DbRepository {
   }
 
   async deleteApplication(id, userId) {
-    if (this.isTest) return;
+    if (this.useLocalDatabase) return;
     const { error } = await supabase.from('applications').delete().eq('id', id).eq('user_id', userId);
     if (error) throw error;
   }
   
   async getApplicationById(id, userId) {
-    if (this.isTest) return null;
+    if (this.useLocalDatabase) return null;
     const { data } = await supabase.from('applications').select('*').eq('id', id).eq('user_id', userId);
     return data && data.length ? data[0] : null;
   }
 
   // --- Interview Prep ---
   async getInterviewPreps(userId) {
-    if (this.isTest) return [];
+    if (this.useLocalDatabase) return [];
     const { data } = await supabase.from('interview_prep').select('*, applications!inner(job_title, company)').eq('user_id', userId).order('created_at', { ascending: false });
     return data ? data.map(d => ({ ...d, job_title: d.applications?.job_title, company: d.applications?.company })) : [];
   }
 
   async createInterviewPrep(userId, applicationId, interviewDate, prepNotes, questions) {
-    if (this.isTest) return { insertId: 1 };
+    if (this.useLocalDatabase) return { insertId: 1 };
     const { data, error } = await supabase.from('interview_prep').insert([{
       user_id: userId, application_id: applicationId, interview_date: interviewDate, prep_notes: prepNotes, questions
     }]).select('id');
@@ -448,33 +445,32 @@ class DbRepository {
 
   // --- Cover Letters ---
   async getCoverLetterById(id, userId) {
-    if (this.isTest) return null;
+    if (this.useLocalDatabase) return null;
     const { data } = await supabase.from('cover_letters').select('*').eq('id', id).eq('user_id', userId);
     return data && data.length ? data[0] : null;
   }
 
   async updateCoverLetter(id, userId, content) {
-    if (this.isTest) return;
+    if (this.useLocalDatabase) return;
     const { error } = await supabase.from('cover_letters').update({ content, updated_at: new Date().toISOString() }).eq('id', id).eq('user_id', userId);
     if (error) throw error;
   }
 
   async deleteCoverLetter(id, userId) {
-    if (this.isTest) return;
+    if (this.useLocalDatabase) return;
     const { error } = await supabase.from('cover_letters').delete().eq('id', id).eq('user_id', userId);
     if (error) throw error;
   }
 
-  async 
   // --- AI Chat & Assistant ---
   async getAiChats(userId, resumeId) {
-    if (this.isTest) return [];
+    if (this.useLocalDatabase) return [];
     const { data } = await supabase.from('ai_chat_history').select('*').eq('user_id', userId).eq('resume_id', resumeId).order('created_at', { ascending: true });
     return data || [];
   }
 
   async createAiChat(userId, resumeId, role, message, aiFeature) {
-    if (this.isTest) return { insertId: 1 };
+    if (this.useLocalDatabase) return { insertId: 1 };
     const { error } = await supabase.from('ai_chat_history').insert([{
       user_id: userId, resume_id: resumeId, role, message, ai_feature: aiFeature
     }]);
@@ -483,13 +479,13 @@ class DbRepository {
 
   // --- Interview Questions ---
   async getInterviewQuestions(userId) {
-    if (this.isTest) return [];
+    if (this.useLocalDatabase) return [];
     const { data } = await supabase.from('interview_questions').select('*').eq('user_id', userId).order('created_at', { ascending: false });
     return data || [];
   }
 
   async createInterviewQuestion(userId, resumeId, jobTitle, company, questionText, expectedConcepts, difficulty) {
-    if (this.isTest) return { insertId: 1 };
+    if (this.useLocalDatabase) return { insertId: 1 };
     const { data, error } = await supabase.from('interview_questions').insert([{
       user_id: userId, resume_id: resumeId, job_title: jobTitle, company, question_text: questionText,
       expected_concepts: expectedConcepts, difficulty
@@ -499,7 +495,7 @@ class DbRepository {
   }
 
   async updateInterviewQuestionFeedback(id, userId, answerText, feedback, score) {
-    if (this.isTest) return;
+    if (this.useLocalDatabase) return;
     const { error } = await supabase.from('interview_questions').update({
       answer_text: answerText, feedback, score, status: 'Completed', updated_at: new Date().toISOString()
     }).eq('id', id).eq('user_id', userId);
@@ -507,24 +503,19 @@ class DbRepository {
   }
 
   async deleteInterviewQuestion(id, userId) {
-    if (this.isTest) return;
+    if (this.useLocalDatabase) return;
     const { error } = await supabase.from('interview_questions').delete().eq('id', id).eq('user_id', userId);
     if (error) throw error;
   }
 
   async checkHealth() {
-    if (this.isTest) {
+    if (this.useLocalDatabase) {
       await this.pool.query('SELECT 1');
       return true;
     }
-    try {
-      const { error } = await supabase.from('users').select('id').limit(1);
-      if (error) throw error;
-      return true;
-    } catch (_) {
-      await this.pool.query('SELECT 1');
-      return true;
-    }
+    const { error } = await supabase.from('users').select('id').limit(1);
+    if (error) throw error;
+    return true;
   }
 }
 

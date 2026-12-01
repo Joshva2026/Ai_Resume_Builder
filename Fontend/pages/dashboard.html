@@ -53,6 +53,7 @@
 /* Spatial Capability Switcher Bar */
 .spatial-workspace-bar {
   display: flex;
+  min-width: 0;
   gap: 8px;
   margin-bottom: 24px;
   background: var(--paper-50);
@@ -60,6 +61,9 @@
   border-radius: var(--radius-md);
   border: 1px solid var(--line);
   overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
 }
 .spatial-workspace-tab {
   padding: 8px 16px;
@@ -74,6 +78,8 @@
   align-items: center;
   gap: 8px;
   white-space: nowrap;
+  flex: 0 0 auto;
+  scroll-snap-align: start;
   transition: all 0.2s ease;
 }
 .spatial-workspace-tab:hover {

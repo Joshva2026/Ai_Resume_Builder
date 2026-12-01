@@ -4,11 +4,12 @@
 
 .auth-shell {
   min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   background: var(--paper-0);
   margin: 0;
   padding: 0;
-  overflow: hidden;
+  overflow-x: clip;
 }
 
 /* Left Panel - Typographic Visual */
@@ -96,6 +97,7 @@
 /* Right Panel - Form */
 .auth-form-wrap {
   flex: 1;
+  min-width: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -178,6 +180,18 @@
   width: 16px;
   height: 16px;
   accent-color: var(--ink-950);
+}
+
+.password-strength {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--sp-1);
+}
+.password-strength span {
+  display: block;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--line);
 }
 
 .form-foot-row {
@@ -305,5 +319,17 @@
   }
   .auth-form-wrap {
     padding: var(--sp-6) var(--sp-4);
+  }
+}
+
+@media (max-width: 480px) {
+  .field-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .form-foot-row {
+    flex-wrap: wrap;
+    gap: var(--sp-3);
   }
 }

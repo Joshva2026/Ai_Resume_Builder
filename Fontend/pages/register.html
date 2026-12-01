@@ -97,7 +97,7 @@
 
       <div class="form-error" id="formError"><i class="fa-solid fa-circle-exclamation"></i><span></span></div>
 
-      <form id="registerForm" novalidate>
+      <form id="registerForm">
         <div class="field-row">
           <div class="field">
             <label for="firstName">First Name</label>
@@ -164,7 +164,7 @@ async function handleSocialRegister(provider) {
     setTimeout(() => { window.location.href = 'dashboard.html'; }, 300);
   } catch (err) {
     if (btn) btn.innerHTML = originalHtml;
-    errorBox.querySelector('span').innerHTML = `<strong>${provider.toUpperCase()} Sign-in:</strong> ${err.message || 'Social sign-in failed.'}`;
+    errorBox.querySelector('span').textContent = `${provider.toUpperCase()} Sign-in: ${err.message || 'Social sign-in failed.'}`;
     errorBox.classList.add('is-visible');
   }
 }
@@ -185,7 +185,7 @@ document.getElementById('togglePw').addEventListener('click', () => {
 const pwInput   = document.getElementById('password');
 const bars      = [document.getElementById('bar1'), document.getElementById('bar2'), document.getElementById('bar3'), document.getElementById('bar4')];
 const hint      = document.getElementById('strengthHint');
-const colors    = ['var(--ink-500)','var(--ink-700)','var(--ink-800)','var(--ink-950)'];
+const colors    = ['var(--score-low)','var(--score-mid)','var(--signal-500)','var(--score-high)'];
 const labels    = ['Weak','Fair','Good','Strong'];
 
 pwInput.addEventListener('input', () => {
@@ -214,7 +214,7 @@ document.getElementById('registerForm').addEventListener('submit', async (e) => 
 
   const firstName = document.getElementById('firstName').value.trim();
   const lastName  = document.getElementById('lastName').value.trim();
-  const email     = document.getElementById('email').value.trim();
+  const email     = document.getElementById('email').value.trim().toLowerCase();
   const password  = document.getElementById('password').value;
 
   submitBtn.disabled = true;
