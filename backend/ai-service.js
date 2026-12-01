@@ -1,3 +1,5 @@
+const { GoogleGenAI } = require('@google/genai');
+
 const DEFAULT_CHAINS = {
   FAST: (process.env.GEMINI_FAST_MODEL_CHAIN || 'gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-2.5-flash').split(',').map(s => s.trim()).filter(Boolean),
   MEDIUM: (process.env.GEMINI_MEDIUM_MODEL_CHAIN || 'gemini-3.5-flash,gemini-3.6-flash,gemini-2.5-flash').split(',').map(s => s.trim()).filter(Boolean),
@@ -20,7 +22,12 @@ function getAiClient() {
   try {
     return new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
   } catch (err) {
-    console.error('[AI SERVICE] Failed to initialize GoogleGenAI client');
+    const apiKey = process.env.GEMINI_API_KEY;
+    const message = String(err?.message || err);
+    console.error('[AI SERVICE] Failed to initialize GoogleGenAI client:', {
+      name: err?.name || 'Error',
+      message: apiKey ? message.split(apiKey).join('[REDACTED]') : message,
+    });
     return null;
   }
 }
