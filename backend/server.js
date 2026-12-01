@@ -26,6 +26,7 @@ try {
 } catch (_) {}
 const { createDatabaseProxy } = require('./in-memory-db');
 const { generatePdfFallback } = require('./pdf-fallback');
+const { isDatabaseUnavailable } = require('./database-errors');
 
 // In-memory mock resumes store for audit user when DB is offline
 const mockAuditResumes = [];
@@ -75,6 +76,13 @@ function safeJsonParse(val, fallback = null) {
   } catch (_) {
     return fallback;
   }
+}
+
+function databaseUnavailableResponse(res) {
+  return res.status(503).json({
+    error: 'Account service is temporarily unavailable. Please try again later.',
+    code: 'DATABASE_UNAVAILABLE'
+  });
 }
 
 function validateFileSignature(filePath, ext) {
@@ -692,6 +700,7 @@ app.post('/api/auth/register', async (req, res) => {
         details: err?.details,
         hint: err?.hint
       });
+      if (isDatabaseUnavailable(err)) return databaseUnavailableResponse(res);
       if (err?.code === '23505') {
         return res.status(409).json({ error: 'An account with this email already exists.' });
       }
@@ -751,6 +760,7 @@ app.post('/api/auth/register', async (req, res) => {
         });
       }
 
+      if (isDatabaseUnavailable(postUserErr)) return databaseUnavailableResponse(res);
       return res.status(500).json({ error: 'Registration failed' });
     }
   } catch (error) {
@@ -760,6 +770,7 @@ app.post('/api/auth/register', async (req, res) => {
       details: error?.details,
       hint: error?.hint
     });
+    if (isDatabaseUnavailable(error)) return databaseUnavailableResponse(res);
     res.status(500).json({ error: 'Registration failed' });
   }
 });
@@ -807,6 +818,7 @@ app.post('/api/auth/login', async (req, res) => {
     });
   } catch (error) {
     console.error('Login error:', error);
+    if (isDatabaseUnavailable(error)) return databaseUnavailableResponse(res);
     res.status(500).json({ error: 'Login failed' });
   }
 });

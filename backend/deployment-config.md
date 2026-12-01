@@ -1,5 +1,23 @@
 # Production Deployment Configuration
 
+## Required Application Environment
+
+The production backend connects to Supabase. Configure these variables on the
+backend host; do not use the legacy `DB_HOST`/`DB_USER` MySQL settings for this
+deployment:
+
+| Variable | Value |
+| --- | --- |
+| `NODE_ENV` | `production` |
+| `SUPABASE_URL` | Project URL copied from the active Supabase project's API settings |
+| `SUPABASE_SECRET_KEY` | Server-side secret key for that same project |
+| `JWT_SECRET` | Long, randomly generated signing secret |
+| `JWT_REFRESH_SECRET` | Separate long, randomly generated signing secret |
+
+If the Supabase hostname returns `ENOTFOUND`, verify the project is active and
+replace `SUPABASE_URL` with the exact URL shown in that project's dashboard.
+Do not switch production to the in-memory database; its data is not durable.
+
 ## PM2 Configuration
 
 Create `ecosystem.config.js`:
