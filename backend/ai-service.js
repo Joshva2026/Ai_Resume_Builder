@@ -3,7 +3,7 @@ const { GoogleGenAI } = require('@google/genai');
 const DEFAULT_CHAINS = {
   FAST: (process.env.GEMINI_FAST_MODEL_CHAIN || 'gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-2.5-flash').split(',').map(s => s.trim()).filter(Boolean),
   MEDIUM: (process.env.GEMINI_MEDIUM_MODEL_CHAIN || 'gemini-3.5-flash,gemini-3.6-flash,gemini-2.5-flash').split(',').map(s => s.trim()).filter(Boolean),
-  STRONG: (process.env.GEMINI_STRONG_MODEL_CHAIN || 'gemini-3.7-flash,gemini-3.6-flash,gemini-2.5-pro').split(',').map(s => s.trim()).filter(Boolean),
+  STRONG: (process.env.GEMINI_STRONG_MODEL_CHAIN || 'gemini-3.7-flash,gemini-3.6-flash,gemini-3.1-pro-preview').split(',').map(s => s.trim()).filter(Boolean),
 };
 
 const POOL_STATE = {
@@ -52,6 +52,12 @@ function isTransientError(error) {
   );
 }
 
+function isUnavailableModelError(error) {
+  const message = String(error?.message || '').toLowerCase();
+  return message.includes('model') &&
+    /(no longer available|not available|not found|unknown model)/.test(message);
+}
+
 function getAvailableModelsForPool(poolName) {
   const chain = DEFAULT_CHAINS[poolName] || DEFAULT_CHAINS.STRONG;
   const state = POOL_STATE[poolName] || POOL_STATE.STRONG;
@@ -97,9 +103,9 @@ async function executePoolOperation(poolName, operation) {
     } catch (error) {
       lastError = error;
       const duration = Date.now() - startTime;
-      const transient = isTransientError(error);
+      const shouldFailover = isTransientError(error) || isUnavailableModelError(error);
 
-      if (!transient) {
+      if (!shouldFailover) {
         console.error(`[AI SERVICE] Pool:${poolName} Model:${model} Status:NON_RETRYABLE_ERROR (${error.status || error.message}) Duration:${duration}ms`);
         throw error;
       }
@@ -113,7 +119,7 @@ async function executePoolOperation(poolName, operation) {
     }
   }
 
-  if (lastError && !lastError.status) {
+  if (lastError && !lastError.status && !isUnavailableModelError(lastError)) {
     lastError.status = 429;
   }
   throw lastError;

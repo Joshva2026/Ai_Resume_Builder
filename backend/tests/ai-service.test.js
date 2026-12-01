@@ -42,6 +42,28 @@ describe('Gemini AI service initialization', () => {
     expect(GoogleGenAI).not.toHaveBeenCalled();
   });
 
+  test('fails over when Gemini retires a model in the chain', async () => {
+    process.env.GEMINI_API_KEY = 'test-gemini-api-key';
+    const retiredModelError = new Error(JSON.stringify({
+      error: {
+        code: 404,
+        message: 'This model models/gemini-3.5-flash-lite is no longer available to new users.',
+        status: 'NOT_FOUND',
+      },
+    }));
+    retiredModelError.code = 404;
+    const generateContent = jest.fn()
+      .mockRejectedValueOnce(retiredModelError)
+      .mockResolvedValueOnce({ text: 'Gemini connection successful' });
+    GoogleGenAI.mockImplementationOnce(() => ({
+      models: { generateContent },
+    }));
+
+    await expect(aiService.testConnection()).resolves.toBe('Gemini connection successful');
+
+    expect(generateContent).toHaveBeenCalledTimes(2);
+  });
+
   test('logs the client initialization failure without exposing the API key', async () => {
     const apiKey = 'sensitive-test-gemini-key';
     process.env.GEMINI_API_KEY = apiKey;
