@@ -8,9 +8,11 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <link rel="stylesheet" href="../css/variables.css" />
   <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/nav-hero.css" />
   <link rel="stylesheet" href="../css/sections.css" />
+  <link rel="stylesheet" href="../css/landing.css" />
   <style>
-    .about-hero { padding: 120px 0 72px; background: linear-gradient(135deg, #f5f6fc, #ffffff); }
+    .about-hero { padding: clamp(3rem, 7vw, 6rem) 0; background: linear-gradient(135deg, var(--brand-soft), var(--paper-0)); }
     .about-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 32px; align-items: center; }
     .about-card { background: var(--glass-bg); border: 1px solid var(--line); border-radius: 24px; padding: 24px; box-shadow: var(--shadow-md); }
     .about-card img { width: 100%; height: 260px; object-fit: cover; border-radius: 18px; }
@@ -32,11 +34,11 @@
 <meta name="twitter:image" content="https://ai-resume-builder-rb1m.onrender.com/assets/images/og-image.jpg">
 <link rel="icon" href="/favicon.ico">
 </head>
-<body>
+<body class="public-page">
   <header class="navbar" id="navbar">
     <div class="container">
       <a href="../index.html" class="brand"><span class="brand-mark">RF</span>ResumeForge</a>
-      <nav class="nav-links">
+      <nav class="nav-links" aria-label="Primary">
         <a href="../index.html">Home</a>
         <a href="../index.html#features">Features</a>
         <a href="resume-builder.html">Resume Builder</a>

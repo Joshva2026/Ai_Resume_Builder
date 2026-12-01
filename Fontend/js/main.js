@@ -15,7 +15,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initCounterAnimation();
   initPageTransitions();
   initBarAnimations();
-  initCinematicScroll();
   checkAuthState();
   if (window.AOS) AOS.init({ once: true, duration: 600, easing: 'ease-out-cubic' });
 });
@@ -53,7 +52,7 @@ function checkAuthState() {
     document.querySelectorAll('.js-cta').forEach(el => {
       el.setAttribute('href', 'pages/dashboard.html');
       if (el.textContent.includes('Start Building') || el.textContent.includes('Get Started')) {
-        el.innerHTML = 'Go to Dashboard <i class="fa-solid fa-arrow-right"></i>';
+        el.textContent = 'Go to Dashboard';
       }
     });
 
@@ -110,18 +109,32 @@ function initMobileMenu() {
   if (!toggle || !menu) return;
 
   const open = () => {
+    document.querySelector('.landing-page main')?.setAttribute('inert', '');
+    document.getElementById('navbar')?.setAttribute('inert', '');
+    document.querySelector('.footer-landing')?.setAttribute('inert', '');
     menu.classList.add('is-open');
     toggle.setAttribute('aria-expanded', 'true');
     document.body.style.overflow = 'hidden';
+    close?.focus();
   };
   const shut = () => {
+    document.querySelector('.landing-page main')?.removeAttribute('inert');
+    document.getElementById('navbar')?.removeAttribute('inert');
+    document.querySelector('.footer-landing')?.removeAttribute('inert');
     menu.classList.remove('is-open');
     toggle.setAttribute('aria-expanded', 'false');
     document.body.style.overflow = '';
+    toggle.focus();
   };
 
   toggle.addEventListener('click', open);
   close?.addEventListener('click', shut);
+  menu.addEventListener('keydown', event => {
+    if (event.key === 'Escape') shut();
+  });
+  window.matchMedia('(max-width: 980px)').addEventListener('change', event => {
+    if (!event.matches && menu.classList.contains('is-open')) shut();
+  });
   menu.querySelectorAll('a').forEach(a => a.addEventListener('click', shut));
 }
 
@@ -516,170 +529,3 @@ function showToast(message, type = '') {
 
 // Expose globally
 window.showToast = showToast;
-
-/* ─────────────────────────────────────────────────────────────
-   CINEMATIC SCROLL & 12-STAGE CAREER JOURNEY EXPERIENCE
-───────────────────────────────────────────────────────────── */
-function initCinematicScroll() {
-  const track = document.getElementById('cinematicJourneyTrack');
-  const anchor = document.getElementById('worldResumeAnchor');
-  const heroSection = document.getElementById('cinematic-section');
-  const heroContents = document.querySelectorAll('.cinematic-content');
-  
-  if (!track && !heroSection) return;
-
-  // Handles original top hero scroll interactions
-  if (heroSection && heroContents.length) {
-    const sheet = document.getElementById('stageResumeSheet');
-
-    function handleHeroScroll() {
-      const rect = heroSection.getBoundingClientRect();
-      const scrollableDistance = rect.height - window.innerHeight;
-      if (scrollableDistance <= 0) return;
-      let progress = Math.max(0, Math.min(1, -rect.top / scrollableDistance));
-
-      const frameFloat = progress * 11;
-      const frame = Math.min(11, Math.floor(frameFloat));
-      const narrativeStep = Math.min(5, Math.floor(frame / 2));
-
-      heroContents.forEach((content, index) => {
-        content.classList.remove('active', 'exit-up', 'exit-down');
-        if (index === narrativeStep) content.classList.add('active');
-        else if (index < narrativeStep) content.classList.add('exit-up');
-        else content.classList.add('exit-down');
-      });
-
-      if (sheet) {
-        const rotY = -18 + progress * 18;
-        const rotX = 12 - progress * 12;
-        const transZ = 10 + progress * 110;
-        const scale = 0.75 + progress * 0.40;
-        sheet.style.transform = `rotateY(${rotY.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg) scale(${scale.toFixed(3)}) translateZ(${transZ.toFixed(1)}px)`;
-      }
-    }
-    window.addEventListener('scroll', () => requestAnimationFrame(handleHeroScroll), { passive: true });
-    handleHeroScroll();
-  }
-
-  // Pinned Product-First Cinematic Scroll Track Engine (The Watch Inspired)
-  if (track && anchor) {
-    const atsCard = document.getElementById('worldAtsCard');
-    const aiCard = document.getElementById('worldAiCard');
-    const jobCard = document.getElementById('worldJobCard');
-    const versionBranch = document.getElementById('worldVersionBranch');
-    const intelCard = document.getElementById('worldIntelCard');
-    const laser = document.getElementById('worldScanLaser');
-    const wSkill1 = document.getElementById('wSkillAi1');
-    const sceneBadge = document.getElementById('editorialSceneBadge');
-    const heroSheet = document.getElementById('stageResumeSheet');
-
-    const scenes = [
-      'SCENE 01 • CAREER IDENTITY',
-      'SCENE 02 • RESUME FORMATION',
-      'SCENE 03 • ATS STRUCTURAL X-RAY',
-      'SCENE 04 • AI QUANTIFIED REWRITE',
-      'SCENE 05 • TARGET JOB ALIGNMENT',
-      'SCENE 06 • SPATIAL RESUME BRANCHING',
-      'SCENE 07 • CAREER INTELLIGENCE',
-      'SCENE 08 • TEMPLATE ENGINE',
-      'SCENE 09 • CAREER WORKSPACE RESOLUTION'
-    ];
-
-    function handleJourneyScroll() {
-      const rect = track.getBoundingClientRect();
-      const scrollable = rect.height - window.innerHeight;
-      if (scrollable <= 0) return;
-      let progress = Math.max(0, Math.min(1, -rect.top / scrollable));
-
-      // Dynamic Editorial Scene Badge
-      if (sceneBadge) {
-        const sceneIndex = Math.min(scenes.length - 1, Math.floor(progress * scenes.length));
-        sceneBadge.textContent = scenes[sceneIndex];
-      }
-
-      // Multi-Axis Spatial Camera Move derived from continuous master progress
-      // Phase 1 (0.00-0.20): Push in & level Y rotation (-18deg -> -6deg)
-      // Phase 2 (0.20-0.45): ATS close approach & level X rotation (10deg -> 2deg)
-      // Phase 3 (0.45-0.70): Pull back for Job Match & Branching (scale 0.85 -> 1.05)
-      // Phase 4 (0.70-1.00): Elevated perspective for Intelligence & Workspace resolution
-      let rotY = -18 + progress * 18;
-      let rotX = 10 - progress * 10;
-      let scale = 0.75 + progress * 0.35;
-      let transZ = -40 + progress * 160;
-
-      if (progress >= 0.20 && progress < 0.50) {
-        // Close approach & focus shift
-        rotY = -6 + (progress - 0.20) * 10;
-        rotX = 4 - (progress - 0.20) * 8;
-        scale = 0.88 + (progress - 0.20) * 0.30;
-      } else if (progress >= 0.50 && progress < 0.80) {
-        // Wide reveal & spatial branching
-        rotY = 0 + (progress - 0.50) * -12;
-        rotX = 0 + (progress - 0.50) * 6;
-        scale = 1.02 - (progress - 0.50) * 0.15;
-      } else if (progress >= 0.80) {
-        // Final Workspace resolution
-        rotY = -3.6 + (progress - 0.80) * 3.6;
-        rotX = 1.8 - (progress - 0.80) * 1.8;
-        scale = 0.97 + (progress - 0.80) * 0.13;
-      }
-
-      const transformStr = `rotateY(${rotY.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg) scale(${scale.toFixed(3)}) translateZ(${transZ.toFixed(1)}px)`;
-      
-      anchor.style.transform = transformStr;
-      if (heroSheet) heroSheet.style.transform = transformStr;
-
-      // Overlapping Scene Transformations
-      // Scene 03: ATS Structural X-Ray (Laser sweep & Score reveal)
-      const atsActive = progress >= 0.18 && progress <= 0.42;
-      if (laser) {
-        laser.style.opacity = atsActive ? '1' : '0';
-        if (atsActive) {
-          const yPos = ((progress - 0.18) / 0.24) * 520;
-          laser.style.transform = `translateY(${yPos}px)`;
-        }
-      }
-      if (atsCard) {
-        const opacity = Math.max(0, Math.min(1, (progress - 0.16) / 0.10 - (progress > 0.40 ? (progress - 0.40) / 0.10 : 0)));
-        atsCard.style.opacity = opacity.toFixed(2);
-        atsCard.style.transform = `translate3d(${(1 - opacity) * 40}px, 0, 40px)`;
-      }
-
-      // Scene 04: AI Quantified Rewrite
-      if (aiCard) {
-        const opacity = Math.max(0, Math.min(1, (progress - 0.30) / 0.10 - (progress > 0.52 ? (progress - 0.52) / 0.10 : 0)));
-        aiCard.style.opacity = opacity.toFixed(2);
-        aiCard.style.transform = `translate3d(${(1 - opacity) * -40}px, 0, 50px)`;
-      }
-      if (wSkill1) wSkill1.style.display = progress >= 0.34 ? 'inline-flex' : 'none';
-
-      // Scene 05: Target Job Alignment
-      if (jobCard) {
-        const opacity = Math.max(0, Math.min(1, (progress - 0.44) / 0.10 - (progress > 0.65 ? (progress - 0.65) / 0.10 : 0)));
-        jobCard.style.opacity = opacity.toFixed(2);
-        jobCard.style.transform = `translate3d(${(1 - opacity) * -40}px, 0, 35px)`;
-      }
-
-      // Scene 06: Spatial Resume Branching
-      if (versionBranch) {
-        const branchingActive = progress >= 0.58 && progress <= 0.84;
-        const opacity = Math.max(0, Math.min(1, (progress - 0.58) / 0.10 - (progress > 0.78 ? (progress - 0.78) / 0.10 : 0)));
-        versionBranch.style.opacity = opacity.toFixed(2);
-        versionBranch.style.transform = branchingActive ? `translateZ(${(opacity * 20).toFixed(1)}px)` : 'translateZ(-100px)';
-      }
-
-      // Scene 07 & 09: Career Intelligence & Workspace Resolution
-      if (intelCard) {
-        const opacity = Math.max(0, Math.min(1, (progress - 0.74) / 0.10));
-        intelCard.style.opacity = opacity.toFixed(2);
-        intelCard.style.transform = `translate3d(${(1 - opacity) * 40}px, 0, 45px)`;
-      }
-    }
-
-    window.addEventListener('scroll', () => requestAnimationFrame(handleJourneyScroll), { passive: true });
-    handleJourneyScroll();
-  }
-}
-
-
-

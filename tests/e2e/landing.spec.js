@@ -18,10 +18,13 @@ test.describe('ResumeForge Landing Page Suite', () => {
     await expect(h1).toContainText('Build a resume that works as hard as you do.');
   });
 
-  test('should show cinematic scroll elements', async ({ page }) => {
-    // Verify cinematic overlay renders
-    const cinematicContent = page.locator('.cinematic-content');
-    await expect(cinematicContent).toHaveCount(6);
+  test('should show the sample resume and working homepage sections', async ({ page }) => {
+    await expect(page.getByText('Sample resume', { exact: true })).toBeVisible();
+    await expect(page.getByRole('meter', { name: 'Example ATS score' })).toBeVisible();
+    await expect(page.locator('#pricing').getByRole('link', { name: 'View Plans' })).toBeVisible();
+    const question = page.getByText('Can I check an existing resume?', { exact: true });
+    await question.click();
+    await expect(question.locator('..')).toHaveAttribute('open', '');
   });
 
   test('should have CTA buttons pointing to register/login', async ({ page }) => {

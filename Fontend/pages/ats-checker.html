@@ -19,7 +19,7 @@
 /* Local ATS Page Option Picker Cards */
 .ats-options-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
   gap: var(--sp-3);
   margin-bottom: var(--sp-4);
 }
@@ -69,7 +69,7 @@
 }
 .ats-option-card.active .ats-option-icon {
   background: var(--primary);
-  color: #FFFFFF;
+  color: var(--on-primary);
 }
 
 .ats-option-card h4 {
@@ -81,7 +81,7 @@
 
 .ats-option-card p {
   color: var(--ink-600);
-  font-size: 11px;
+  font-size: var(--fs-sm);
   line-height: 1.4;
   margin-bottom: var(--sp-2);
 }
@@ -277,7 +277,7 @@
       <!-- Saved Resume Select Container -->
       <div id="savedResumeContainer" class="input-section" style="display: none;">
         <div class="field">
-          <label>Select Saved Resume</label>
+          <label for="resumeSelect">Select Saved Resume</label>
           <select id="resumeSelect"><option value="">Loading your saved resumes…</option></select>
         </div>
         <div style="margin-top: 8px;">
@@ -287,13 +287,13 @@
 
       <!-- Optional Job Description -->
       <div class="field" style="margin-top: var(--sp-4);">
-        <label>Job Description <span class="opt-tag">(Optional)</span></label>
+        <label for="jobDescription">Job Description <span class="opt-tag">(Optional)</span></label>
         <textarea id="jobDescription" rows="5" placeholder="Paste target description to check for specific keyword match metrics…"></textarea>
       </div>
 
-      <div id="scanErrorBox" class="scan-error-box" style="display:none;"></div>
+      <div id="scanErrorBox" class="scan-error-box" role="alert" style="display:none;"></div>
 
-      <button class="btn btn-accent btn-block btn-lg" id="runScan"><i class="fa-solid fa-magnifying-glass-chart"></i> Check ATS Score</button>
+      <button class="btn btn-primary btn-block btn-lg" id="runScan"><i class="fa-solid fa-magnifying-glass-chart"></i> Check ATS Score</button>
     </aside>
 
     <div class="ats-results" id="atsResults">

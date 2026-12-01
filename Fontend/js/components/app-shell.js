@@ -26,9 +26,9 @@ const AppShell = (() => {
   function navHtml(active) {
     return NAV_ITEMS.map((item) => {
       if (item.group) return `<div class="nav-group-label">${item.group}</div>`;
-      const cls = item.key === active ? 'active' : '';
+      const current = item.key === active ? ' class="active" aria-current="page"' : '';
       const iconClass = item.icon.startsWith('fa-') && !item.icon.includes(' ') ? `fa-solid ${item.icon}` : item.icon;
-      return `<a href="${item.href}" class="${cls}"><i class="${iconClass}"></i> ${item.label}</a>`;
+      return `<a href="${item.href}"${current}><i class="${iconClass}" aria-hidden="true"></i> ${item.label}</a>`;
     }).join('');
   }
 
@@ -66,7 +66,7 @@ const AppShell = (() => {
         <div class="app-main">
           <header class="app-topbar">
             <div style="display:flex; align-items:center; gap:14px;">
-              <button class="icon-btn mobile-sidebar-toggle" id="sidebarToggle" aria-label="Toggle menu"><i class="fa-solid fa-bars"></i></button>
+              <button class="icon-btn mobile-sidebar-toggle" id="sidebarToggle" aria-label="Toggle menu" aria-controls="appSidebar" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
               <h1>${title}</h1>
             </div>
             <div class="topbar-actions">
@@ -115,8 +115,16 @@ const AppShell = (() => {
       <div id="rfModalRoot"></div>
     `;
 
-    document.getElementById('sidebarToggle')?.addEventListener('click', () => {
-      document.getElementById('appSidebar').classList.toggle('is-open');
+    const sidebar = document.getElementById('appSidebar');
+    const sidebarToggle = document.getElementById('sidebarToggle');
+    sidebarToggle.addEventListener('click', () => {
+      sidebarToggle.setAttribute('aria-expanded', String(sidebar.classList.toggle('is-open')));
+    });
+    root.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || !sidebar.classList.contains('is-open')) return;
+      sidebar.classList.remove('is-open');
+      sidebarToggle.setAttribute('aria-expanded', 'false');
+      sidebarToggle.focus();
     });
 
     // Theme Toggle Initialization

@@ -568,9 +568,9 @@
   color: var(--ink-950) !important;
 }
 .rail-item.active {
-  background: var(--paper-100) !important;
-  border-color: var(--ink-950) !important;
-  color: var(--ink-950) !important;
+  background: var(--brand-soft) !important;
+  border-color: var(--line-strong) !important;
+  color: var(--primary) !important;
 }
 .rail-item .grip {
   color: var(--ink-400) !important;
@@ -584,7 +584,7 @@
 
 /* Style bar overrides */
 .preview-pane {
-  background: var(--glass-bg) !important;
+  background: var(--paper-100) !important;
   border: 1px solid var(--glass-border) !important;
   border-radius: var(--radius-lg) !important;
   box-shadow: var(--glass-shadow) !important;

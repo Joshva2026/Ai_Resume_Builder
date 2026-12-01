@@ -14,8 +14,8 @@
 /* Left Panel - Typographic Visual */
 .auth-visual {
   flex: 1;
-  background: var(--ink-950);
-  color: var(--paper-0);
+  background: radial-gradient(ellipse at 100% 80%, #347654, #113c2a 72%);
+  color: #f3fcf6;
   display: flex !important;
   flex-direction: column;
   justify-content: space-between;
@@ -25,7 +25,7 @@
 }
 
 .auth-visual .brand {
-  color: var(--paper-0);
+  color: #f3fcf6;
   z-index: 10;
 }
 
@@ -37,7 +37,7 @@
 
 .auth-visual-content h2 {
   font-size: var(--fs-4xl);
-  color: var(--paper-0);
+  color: #f3fcf6;
   line-height: 1.1;
   margin-bottom: var(--sp-4);
   font-weight: 700;
@@ -46,7 +46,7 @@
 }
 
 .auth-visual-content p {
-  color: var(--ink-400);
+  color: #d5e9dc;
   font-size: var(--fs-lg);
   line-height: 1.5;
   animation: fadeInUp 0.8s var(--ease-out) 0.1s both;
@@ -55,7 +55,7 @@
 .auth-visual-footer {
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
-  color: var(--ink-600);
+  color: #d5e9dc;
   z-index: 10;
 }
 

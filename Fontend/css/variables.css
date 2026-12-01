@@ -1,61 +1,61 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap');
 
 /* ==========================================================================
-   RESUMEFORGE - DESIGN TOKENS (STRICT B&W SYSTEM)
+   RESUMEFORGE - DESIGN TOKENS
    ========================================================================== */
 
 :root {
-  /* ---- Colors: Pure B&W Palette ---- */
-  --primary: #000000;
-  --primary-dark: #000000;
-  --accent: #000000;
-  --accent-glow: rgba(0, 0, 0, 0.05);
+  /* ---- Colors: Light theme ---- */
+  --primary: #176445;
+  --primary-dark: #104b33;
+  --accent: #176445;
+  --accent-glow: #17644520;
   
-  --bg-ocean: #FFFFFF;
-  --bg-ocean-fallback: #FFFFFF;
-  --bg-editorial: #FFFFFF;
-  --bg-editorial-subtle: #FAFAFA;
+  --bg-ocean: #f8faf7;
+  --bg-ocean-fallback: #f8faf7;
+  --bg-editorial: #f4f7f2;
+  --bg-editorial-subtle: #edf3ec;
   
-  --ink-editorial: #000000;
-  --muted-editorial: rgba(0, 0, 0, 0.6);
-  --line-editorial: rgba(0, 0, 0, 0.1);
+  --ink-editorial: #182820;
+  --muted-editorial: #4d6256;
+  --line-editorial: #dae5dc;
 
-  --ink-950: #000000;
-  --ink-900: #000000;
-  --ink-800: rgba(0, 0, 0, 0.9);
-  --ink-700: rgba(0, 0, 0, 0.8);
-  --ink-600: rgba(0, 0, 0, 0.6);
-  --ink-400: rgba(0, 0, 0, 0.4);
+  --ink-950: #182820;
+  --ink-900: #21362a;
+  --ink-800: #30483a;
+  --ink-700: #40574a;
+  --ink-600: #4d6256;
+  --ink-400: #586c60;
   --ink-200: rgba(0, 0, 0, 0.2);
   --ink-100: rgba(0, 0, 0, 0.1);
   --ink-50:  rgba(0, 0, 0, 0.05);
   --ink-0:   #FFFFFF;
 
   --paper-0: #FFFFFF;
-  --paper-50: #FFFFFF;
-  --paper-100: #FAFAFA;
-  --paper-200: #F5F5F5;
+  --paper-50: #f8faf7;
+  --paper-100: #edf3ec;
+  --paper-200: #e1ebe2;
 
-  --signal-600: #000000;
-  --signal-500: #000000;
-  --signal-400: rgba(0, 0, 0, 0.8);
-  --signal-100: rgba(0, 0, 0, 0.05);
+  --signal-600: #176445;
+  --signal-500: #237650;
+  --signal-400: #3c8661;
+  --signal-100: #e2f1e6;
 
-  --score-low: #000000;
-  --score-mid: #000000;
-  --score-high: #000000;
-  --score-high-bg: rgba(0, 0, 0, 0.05);
-  --score-low-bg: rgba(0, 0, 0, 0.05);
-  --score-mid-bg: rgba(0, 0, 0, 0.05);
+  --score-low: #a12735;
+  --score-mid: #805116;
+  --score-high: #176445;
+  --score-high-bg: #e2f1e6;
+  --score-low-bg: #fae8ea;
+  --score-mid-bg: #fbefdc;
 
-  --line: rgba(0, 0, 0, 0.1);
-  --line-strong: rgba(0, 0, 0, 0.2);
+  --line: #d9e5dc;
+  --line-strong: #a5b8aa;
 
-  /* ---- Flat Depth Tokens (No Glassmorphism) ---- */
+  /* ---- Surface tokens ---- */
   --glass-bg: #FFFFFF;
-  --glass-bg-hover: #FAFAFA;
-  --glass-border: rgba(0, 0, 0, 0.1);
-  --glass-border-focus: #000000;
+  --glass-bg-hover: #f1f6f1;
+  --glass-border: #d9e5dc;
+  --glass-border-focus: #176445;
   --glass-blur: none;
   --glass-shadow: none;
   --glass-highlight: none;
@@ -90,12 +90,12 @@
   --sp-9: 96px;
   --sp-10: 128px;
 
-  /* ---- Border Radius (Strict 0px) ---- */
-  --radius-xs: 0px;
-  --radius-sm: 0px;
-  --radius-md: 0px;
-  --radius-lg: 0px;
-  --radius-pill: 0px;
+  /* ---- Border radius ---- */
+  --radius-xs: 5px;
+  --radius-sm: 8px;
+  --radius-md: 11px;
+  --radius-lg: 17px;
+  --radius-pill: 999px;
 
   /* ---- Shadows & Glows (Minimal) ---- */
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
@@ -120,43 +120,62 @@
   --dur-slow: 600ms;
 
   --container-max: 1200px;
+  --brand-soft: #e2f1e6;
+  --on-primary: #ffffff;
 }
 
 /* ==========================================================================
-   DARK THEME OVERRIDES (Neutral Black)
+   DARK THEME OVERRIDES
    ========================================================================== */
 .dark-theme {
-  --primary: #FFFFFF;
-  --primary-dark: #FFFFFF;
-  --accent: #FFFFFF;
-  --accent-glow: rgba(255, 255, 255, 0.1);
+  --primary: #93dbab;
+  --primary-dark: #afe8c1;
+  --accent: #93dbab;
+  --accent-glow: #93dbab22;
   
-  --bg-ocean: #000000;
-  --bg-ocean-fallback: #000000;
+  --bg-ocean: #101a14;
+  --bg-ocean-fallback: #101a14;
   
-  --ink-950: #FFFFFF;
-  --ink-900: #FFFFFF;
-  --ink-800: rgba(255, 255, 255, 0.9);
-  --ink-700: rgba(255, 255, 255, 0.8);
-  --ink-600: rgba(255, 255, 255, 0.6);
-  --ink-400: rgba(255, 255, 255, 0.4);
+  --ink-950: #eff8f0;
+  --ink-900: #e4f0e7;
+  --ink-800: #d7e7db;
+  --ink-700: #c5d9cb;
+  --ink-600: #b2c8b9;
+  --ink-400: #a3baab;
   --ink-200: rgba(255, 255, 255, 0.2);
   --ink-100: rgba(255, 255, 255, 0.1);
   --ink-50:  rgba(255, 255, 255, 0.05);
   --ink-0:   #000000;
 
-  --paper-0: #000000;
-  --paper-50: #0A0A0A;
-  --paper-100: #141414;
-  --paper-200: #1F1F1F;
+  --paper-0: #18261d;
+  --paper-50: #1d2d23;
+  --paper-100: #23362a;
+  --paper-200: #2b4134;
 
-  --glass-bg: #000000;
-  --glass-bg-hover: #0A0A0A;
-  --glass-border: rgba(255, 255, 255, 0.1);
-  --glass-border-focus: #FFFFFF;
+  --glass-bg: #18261d;
+  --glass-bg-hover: #23362a;
+  --glass-border: #344b3d;
+  --glass-border-focus: #93dbab;
 
-  --line: rgba(255, 255, 255, 0.1);
-  --line-strong: rgba(255, 255, 255, 0.2);
+  --line: #344b3d;
+  --line-strong: #527160;
+  --bg-editorial: #101a14;
+  --bg-editorial-subtle: #1d2d23;
+  --ink-editorial: #eff8f0;
+  --muted-editorial: #b2c8b9;
+  --line-editorial: #344b3d;
+  --brand-soft: #263e30;
+  --on-primary: #10271a;
+  --signal-600: #93dbab;
+  --signal-500: #93dbab;
+  --signal-400: #afe8c1;
+  --signal-100: #263e30;
+  --score-high: #93dbab;
+  --score-low: #ffacb4;
+  --score-mid: #f8cd8b;
+  --score-high-bg: #263e30;
+  --score-low-bg: #462a32;
+  --score-mid-bg: #433622;
 }
 
 @media (prefers-reduced-motion: reduce) {
